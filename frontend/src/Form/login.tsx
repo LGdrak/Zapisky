@@ -23,16 +23,6 @@ const Login: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-<<<<<<< HEAD:frontend/src/Login/register.tsx
-    setLoading(true);
-    axios.get('http://localhost:8000/login', {
-      auth: {
-        username: `${username}`,
-        password: `${password}`
-      }
-      })
-      .then(response => {
-=======
     if (passwordError === null && emailError === null) {
       setLoading(true);
       try {
@@ -43,7 +33,6 @@ const Login: React.FC = () => {
           }
         })
         
->>>>>>> frontend:frontend/src/Form/login.tsx
         setUser(response.data);
         setLoading(false);
         } 
