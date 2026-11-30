@@ -2,8 +2,8 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import './index.css'
-import Login from './Login/register.tsx'
-import CreateAccount from './Login/createAccount.tsx'
+import Login from './Form/login.tsx'
+import CreateAccount from './Form/createAccount.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
