@@ -1,14 +1,16 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import './register.css'
-import { EmailField, PasswordField, PasswordFieldAgain, UsernameField, useImputsHooks } from '../Utils/LoginForm/UsernameImputs.tsx';
+import './form.css'
+import { composeError } from '../Utils/Connection/handleError.tsx';
+import { BASE_URL } from "../Utils/Connection/axios_instance.tsx";
+import { EmailField, PasswordField, UsernameField, useInputsHooks } from '../Utils/UsernameInputs.tsx';
+import { ModeButton } from '../Utils/handleDarkOrLightMode.tsx';
 
 const CreateAccount: React.FC = () => {
-  const form = useImputsHooks();
+  const form = useInputsHooks();
   const { username, usernameError, emailError, passwordAgainError, passwordError, email, password } = form;
   const [error, setError] = useState<null | string>(null);
-  const [mode, setMode] = useState<string>("dark");
   const [user, setUser] = useState<string>("");
   const [loading, setLoading] = useState<true | false>(false)
   const navigate = useNavigate();
@@ -18,37 +20,33 @@ const CreateAccount: React.FC = () => {
     setError("");
     if(usernameError === null && emailError === null && passwordError === null && passwordAgainError === null){
       setLoading(true);
-      axios.put('http://localhost:8000', {
+      try {
+        const response = await axios.put(BASE_URL + '/create_account', {
         params: {
           username: `${username}`,
           email: `${email}`,
           password: `${password}`
         }
         })
-        .then(response => {
+        
           setUser(response.data);
           setLoading(false);
-        })
-        .catch(error => {
-          setError(error.message);
-          setLoading(false);
-        });
+        } 
+      catch (error) {
+        if (error instanceof Error){
+          const err = composeError(error)
+          if (err instanceof Error){
+            setError(err.message);
+          }
+        }
+  
+        setLoading(false);
+      }
     }
     else{
       setError("Formulář není vyplněn správně")
     }
   };
-
-  const handleClick = () => {
-    const added = document.body.classList.toggle('dark');
-
-    if (added){
-      setMode("dark");
-    }
-    else{
-      setMode("light");
-    }
-  }
 
   const rerouteToRegister = () => {
     try {
@@ -74,7 +72,7 @@ const CreateAccount: React.FC = () => {
 
           <PasswordField form={form} />
 
-          <PasswordFieldAgain form={form} />
+          <PasswordField form={form} passwordAgainColumn={true} />
 
           {/*handling request status and response */}
           {loading && <span className="text-green-600 italic pt-2">loading</span>}
@@ -93,10 +91,7 @@ const CreateAccount: React.FC = () => {
 
       </div>
       
-      <button
-      className="absolute top-1 left-1 bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded"
-      onClick={handleClick}>
-      {`${mode.charAt(0).toUpperCase() + mode.slice(1)} mode`}</button>
+      <ModeButton />
 
     </div>
   );

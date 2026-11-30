@@ -1,19 +1,20 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from 'react-router-dom';
-import { composeError } from '../Utils/handleError.tsx';
-import './register.css'
-import { PasswordField, UsernameField, useImputsHooks } from '../Utils/LoginForm/UsernameImputs.tsx';
+import { composeError } from '../Utils/Connection/handleError.tsx';
+import './form.css'
+import { BASE_URL } from "../Utils/Connection/axios_instance.tsx";
+import { EmailField, PasswordField, useInputsHooks } from '../Utils/UsernameInputs.tsx';
+import { ModeButton } from '../Utils/handleDarkOrLightMode.tsx';
 
 const Login: React.FC = () => {
-  const form = useImputsHooks();
-  const {password, username} = form;
-  const [email, setEmail] = useState<null | string>(null);
-  const [emailError, setEmailError] = useState<null | string>(null);
-  const [emailMessage, setEmailMessage] = useState<null | string>(null);
-  const [emailLoading, setEmailLoading] = useState<true | false>(false)
+  const form = useInputsHooks();
+  const {password, email, passwordError, emailError} = form;
+  const [emailResetPassword, setEmailResetPassword] = useState<null | string>(null);
+  const [emailResetPasswordError, setEmailResetPasswordError] = useState<null | string>(null);
+  const [emailResetPasswordMessage, setEmailResetPasswordMessage] = useState<null | string>(null);
+  const [emailResetPasswordLoading, setEmailResetPasswordLoading] = useState<true | false>(false)
   const [error, setError] = useState<null | string>(null);
-  const [mode, setMode] = useState<string>("dark");
   const [user, setUser] = useState<string>("");
   const [loading, setLoading] = useState<true | false>(false)
   const navigate = useNavigate();
@@ -22,68 +23,79 @@ const Login: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    setLoading(true);
-    axios.get('http://localhost:8000', {
-      auth: {
-        username: `${username}`,
-        password: `${password}`
-      }
-      })
-      .then(response => {
+    if (passwordError === null && emailError === null) {
+      setLoading(true);
+      try {
+        const response = await axios.get(BASE_URL + '/login', {
+          auth: {
+            username: `${email}`,
+            password: `${password}`
+          }
+        })
+        
         setUser(response.data);
         setLoading(false);
-      })
-      .catch(error => {
-        console.log(error)
-        setError(composeError(error))
+        } 
+      catch (error) {
+        if (error instanceof Error){
+          if (error instanceof Error){
+            const err = composeError(error)
+            if (err instanceof Error){
+              setError(err.message);
+            }
+          }
+        }
+
         setLoading(false);
-      });
+      }
+    } else {
+      setError("Formulář není vyplněn správně.")
+    }
   };
 
   const handlePasswordRefresh = async () => {
 
-    setEmailError("");
-    setEmailLoading(true);
-    axios.get('http://localhost:8000/users', {
+    setEmailResetPasswordError("");
+    setEmailResetPasswordLoading(true);
+    try {
+      const response = await axios.get(BASE_URL + '/users', {
       params: {
-        username: `${email}`
+        email: `${email}`
       }
       })
-      .then(response => {
-        setEmailMessage(response.data);
-        setEmailLoading(false);
-      })
-      .catch(error => {
-        setEmailError(error.message);
-        setEmailLoading(false);
-      });
+      
+        setEmailResetPasswordMessage(response.data);
+        setEmailResetPasswordLoading(false);
+      } 
+    catch (error) {
+      if (error instanceof Error){
+        if (error instanceof Error){
+          const err = composeError(error)
+          if (err instanceof Error){
+            setEmailResetPasswordError(err.message);
+          }
+        }
+      }
+
+      setEmailResetPasswordLoading(false);
+    }
+  
     };
 
   const filterEmail = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email === null){
-      setEmail('');
+    if (emailResetPassword === null){
+      setEmailResetPassword('');
       return;
     }
 
     const emailCheck = /^.+@.+\..+$/g;
 
-    if (emailCheck.test(email)){
+    if (emailCheck.test(emailResetPassword)){
       handlePasswordRefresh();
     } 
     else{
-      setEmailError("Použijte validní email.");
-    }
-  }
-
-  const handleClick = () => {
-    const added = document.body.classList.toggle('dark');
-
-    if (added){
-      setMode("dark");
-    }
-    else{
-      setMode("light");
+      setEmailResetPasswordError("Použijte validní email.");
     }
   }
 
@@ -104,9 +116,9 @@ const Login: React.FC = () => {
         <p className="my-4">Use default user for development: <span className="font-bold">admin</span> and password: <span className="font-bold">password</span></p>
         <form onSubmit={handleSubmit} autoComplete="on">
           
-          <UsernameField form={form} />
+          <EmailField form={form} />
 
-          <PasswordField form={form} hideInstructions />
+          <PasswordField form={form} hideInstructions={true} />
 
           {/*handling request status and response */}
           {loading && <span className="text-green-600 italic pt-2">loading</span>}
@@ -127,7 +139,7 @@ const Login: React.FC = () => {
               Obnovit heslo
             </button>
           </div>
-          {(email || email === "") && 
+          {(emailResetPassword || emailResetPassword === "") && 
           <div>
             <p>Napište email na který bude posláno nové heslo</p>
             <label htmlFor="email">Email:</label>
@@ -136,8 +148,8 @@ const Login: React.FC = () => {
               maxLength={20}
               className="m-2 ring-2 focus:ring-base-h dark:ring-neutral-200 my-4"
               type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={emailResetPassword}
+              onChange={(e) => setEmailResetPassword(e.target.value)}
               autoComplete="email"
               required
             />
@@ -145,20 +157,17 @@ const Login: React.FC = () => {
         </form>
 
           {/*handling request status and response */}
-          {emailLoading && <span className="text-green-600 italic pt-2">loading</span>}
-          {emailError && <p className="error pt-4">{emailError}</p>}
-          {emailMessage && 
+          {emailResetPasswordLoading && <span className="text-green-600 italic pt-2">loading</span>}
+          {emailResetPasswordError && <p className="error pt-4">{emailResetPasswordError}</p>}
+          {emailResetPasswordMessage && 
           <div>
-            <p className="pt-2">"Email poslán na email: "{email}</p>
-            <p className="pt-2">"Odpověď serveru: "{emailMessage}</p>
+            <p className="pt-2">"Email poslán na email: "{emailResetPassword}</p>
+            <p className="pt-2">"Odpověď serveru: "{emailResetPasswordMessage}</p>
           </div>}
 
       </div>
       
-      <button
-      className="absolute top-1 left-1 bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded"
-      onClick={handleClick}>
-      {`${mode.charAt(0).toUpperCase() + mode.slice(1)} mode`}</button>
+      <ModeButton />
 
     </div>
   );

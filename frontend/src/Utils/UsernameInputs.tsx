@@ -1,8 +1,8 @@
-import { addErrorStyles, removeErrorStyles } from "./ErrorStyles";
+import { addErrorStyles, removeErrorStyles } from "./Connection/ErrorStyles";
 import { useState } from "react";
-import { ShowPassword, HidePassword } from "../../components/icons";
+import { ShowPassword, HidePassword } from "../components/icons";
 
-export const useImputsHooks = () => {
+export const useInputsHooks = () => {
     const [username, setUsername] = useState<string>('');
     const [usernameError, setUsernameError] = useState<null | string>(null);
     const [password, setPassword] = useState<string>('');
@@ -18,7 +18,7 @@ export const useImputsHooks = () => {
    };
 };
 
-type InputFormState = ReturnType<typeof useImputsHooks>;
+type InputFormState = ReturnType<typeof useInputsHooks>;
 
 export const UsernameField = ({ form }: { form: InputFormState }) => {
     const { username, setUsername, usernameError, setUsernameError } = form;
@@ -37,16 +37,16 @@ export const UsernameField = ({ form }: { form: InputFormState }) => {
         
         const nameCheck = /^[\da-zA-ZáčďéěíňóřšťůúýžÁČĎÉĚÍŇÓŘŠŤŮÚÝŽ_-]+$/g;
 
-        const passedArr = value.match(nameCheck);
+        const passedArray = value.match(nameCheck);
 
-        if (!passedArr){
+        if (passedArray?.length === 0 || !passedArray){
             /*display red color for error*/
             setUsernameError("Používej pouze: písmena, čísla, _, -");
             addErrorStyles(target);
             return;
         }
 
-        setUsername(passedArr.join());
+        setUsername(passedArray.join());
         setUsernameError(null);
 
         /*remove red color for error*/
@@ -57,11 +57,11 @@ export const UsernameField = ({ form }: { form: InputFormState }) => {
         <div className="ring-2 ring-outline w-11/12">
             <p className="form-cell-text my-1 w-40" id="usernameDescription">Jméno na stránce</p>
             <div className="input-flex">
-              <label className="w-30" htmlFor="username">Jméno:</label>
+              <label className="w-40" htmlFor="username">Jméno:</label>
               <input
                 id="username"
                 maxLength={40}
-                className="m-2 mb-4 ring-2 focus:ring-base-h ring-input-outline"
+                className="m-2 w-4/5 mb-4 mr-4 ring-2 focus:ring-base-h ring-input-outline"
                 type="text"
                 value={username}
                 onChange={(e) => filterUsername(e)}
@@ -74,90 +74,11 @@ export const UsernameField = ({ form }: { form: InputFormState }) => {
     )
 }
 
-export const PasswordField = ({ form, hideInstructions = false }: { form: InputFormState; hideInstructions?: boolean }) => {
-    const { password, setPassword, passwordError, setPasswordError } = form;
+export const PasswordField = ({ form, hideInstructions = false , passwordAgainColumn = false }: { form: InputFormState; hideInstructions?: boolean ; passwordAgainColumn?: boolean }) => {
+
+    const { password, setPassword, passwordError, setPasswordError, setPasswordAgain, passwordAgainError, setPasswordAgainError, passwordAgain } = form;
     const [passwordType, setPasswordType] = useState<string>('password');
     const [showPassword, setShowPassword] = useState<true | false>(false);
-
-    const filterPassword = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const target = e.target as HTMLInputElement;
-
-        const value = e.target.value;
-
-        if (value === "") {
-        setPassword("");
-        setPasswordError(null);
-        /*remove red color for error*/
-        removeErrorStyles(target);
-        return;
-        }
-
-        const numberCheck = /\d/g;
-        const upperCaseCheck = /\p{Lu}/gu;
-        const xssCheck = /<.+>/g;
-
-        if (upperCaseCheck.test(value) && numberCheck.test(value) && value.length >= 8 && xssCheck.test(value) == false){
-        setPassword(value);
-        setPasswordError(null);
-
-        /*remove red color for error*/
-        removeErrorStyles(target);  
-        return;
-        } 
-        else{
-        setPasswordError("V heslu chybí číslo, velké písmeno, nebo je moc krátké.");
-        setPassword(value);
-        addErrorStyles(target);
-        }
-    }
-
-    const togglePasswordVisibility = () => {
-        if (showPassword){
-        setShowPassword(false);
-        setPasswordType("password");
-        }
-        else{
-        setShowPassword(true);
-        setPasswordType("text");
-        }
-    }
-
-    return(
-        <div className="ring-2 ring-outline w-11/12">
-            {
-                !hideInstructions  && 
-                <div>
-                    <p className="form-cell-text my-1 w-28">Heslo musí:</p>
-                    <ul className="list-disc w-60 text-left ml-13 mb-2">
-                        <li key="rule-1">Být alespoň 8 znaků</li>
-                        <li key="rule-2">Obsahovat velké písmeno</li>
-                        <li key="rule-3">Obsahovat číslo</li>
-                    </ul>
-                </div>
-            }
-
-            <div className="input-flex relative">
-              <label className="w-30" htmlFor="password">Heslo:</label>
-              <input
-                id="password"
-                maxLength={30}
-                className="m-2 mt-4 mb-4 ring-2 focus:ring-base-h ring-input-outline"
-                type={passwordType}
-                value={password}
-                onChange={(e) => filterPassword(e)}
-                autoComplete="new-password"
-                required
-              />
-              <button className="absolute top-7 right-12 no_margin" onClick={togglePasswordVisibility} type="button">{showPassword && <ShowPassword /> || <HidePassword />}</button>
-            </div>
-            {passwordError && <p className="error ml-18 my-2">{passwordError}</p>}
-        </div>
-    )
-
-}
-
-export const PasswordFieldAgain = ({ form }: { form: InputFormState }) => {
-    const { passwordAgain, setPasswordAgain, passwordAgainError, setPasswordAgainError, password } = form;
     const [showPasswordAgain, setShowPasswordAgain] = useState<true | false>(false);
     const [passwordTypeAgain, setPasswordTypeAgain] = useState<string>('password');
 
@@ -201,26 +122,109 @@ export const PasswordFieldAgain = ({ form }: { form: InputFormState }) => {
         }
     }
 
-    return(
+    const filterPassword = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const target = e.target as HTMLInputElement;
+
+        const value = e.target.value;
+
+        if (value === "") {
+        setPassword("");
+        setPasswordError(null);
+        /*remove red color for error*/
+        removeErrorStyles(target);
+        return;
+        }
+
+        const numberCheck = /\d/g;
+        const upperCaseCheck = /\p{Lu}/gu;
+        const xssCheck = /<.+>/g;
+
+        if (upperCaseCheck.test(value) && numberCheck.test(value) && value.length >= 8 && xssCheck.test(value) == false){
+            setPassword(value);
+            setPasswordError(null);
+
+            /*remove red color for error*/
+            removeErrorStyles(target);  
+            return;
+        } 
+        else if (hideInstructions = true){
+            setPassword(value);
+            return
+        }
+        else{
+            setPasswordError("V heslu chybí číslo, velké písmeno, nebo je moc krátké.");
+            setPassword(value);
+            addErrorStyles(target);
+        }
+    }
+
+    const togglePasswordVisibility = () => {
+            if (showPassword){
+            setShowPassword(false);
+            setPasswordType("password");
+        }
+        else{
+            setShowPassword(true);
+            setPasswordType("text");
+        }
+    }
+
+    if (passwordAgainColumn === true){
+        return(
+            <div className="ring-2 ring-outline w-11/12">
+                <p className="form-cell-text my-1 w-65">Pro ověření uveďte heslo znovu</p>
+                <div className="input-flex relative">
+                    <label className="w-40" htmlFor="passwordAgain">Heslo znovu:</label>
+                    <input
+                        id="passwordAgain"
+                        maxLength={30}
+                        className="m-2 mb-4 w-4/5 mr-4 ring-2 focus:ring-base-h ring-input-outline"
+                        type={passwordTypeAgain}
+                        value={passwordAgain}
+                        onChange={(e) => filterPasswordAgain(e)}
+                        autoComplete="new-password"
+                        required
+                    />
+                    <button className="absolute top-5 right-[7%] no_margin" onClick={togglePasswordAgainVisibility} type="button">{showPasswordAgain && <ShowPassword /> || <HidePassword />}</button>
+                </div>
+                {passwordAgainError && <p className="error ml-18 my-2">{passwordAgainError}</p>}
+            </div>
+        )
+    }
+    else{
+
+        return(
         <div className="ring-2 ring-outline w-11/12">
-            <p className="form-cell-text my-1 w-65">Pro ověření uveďte heslo znovu</p>
+            {
+                !hideInstructions  && 
+                <div>
+                    <p className="form-cell-text my-1 w-28">Heslo musí:</p>
+                    <ul className="list-disc w-60 text-left ml-13 mb-2">
+                        <li key="rule-1">Být alespoň 8 znaků</li>
+                        <li key="rule-2">Obsahovat velké písmeno</li>
+                        <li key="rule-3">Obsahovat číslo</li>
+                    </ul>
+                </div>
+            }
+
             <div className="input-flex relative">
-              <label className="w-30" htmlFor="passwordAgain">Heslo znovu:</label>
+              <label className="w-40 mt-2" htmlFor="password">Heslo:</label>
               <input
-                id="passwordAgain"
+                id="password"
                 maxLength={30}
-                className="m-2 mb-4 ring-2 focus:ring-base-h ring-input-outline"
-                type={passwordTypeAgain}
-                value={passwordAgain}
-                onChange={(e) => filterPasswordAgain(e)}
+                className="m-2 mt-4 mb-4 w-4/5 mr-4 ring-2 focus:ring-base-h ring-input-outline"
+                type={passwordType}
+                value={password}
+                onChange={(e) => filterPassword(e)}
                 autoComplete="new-password"
                 required
               />
-              <button className="absolute top-5 right-12 no_margin" onClick={togglePasswordAgainVisibility} type="button">{showPasswordAgain && <ShowPassword /> || <HidePassword />}</button>
+              <button className="absolute top-7 right-[7%] no_margin" onClick={togglePasswordVisibility} type="button">{showPassword && <ShowPassword /> || <HidePassword />}</button>
             </div>
-            {passwordAgainError && <p className="error ml-18 my-2">{passwordAgainError}</p>}
+            {passwordError && <p className="error ml-18 my-2">{passwordError}</p>}
         </div>
-    )
+        )
+    }
 
 }
 
@@ -263,11 +267,11 @@ export const EmailField = ({ form }: { form: InputFormState }) => {
         <div className="ring-2 ring-outline w-11/12">
         <p className="form-cell-text my-1 w-28">Platný email</p>
         <div className="input-flex">
-            <label className="w-30" htmlFor="email">Email:</label>
+            <label className="w-40" htmlFor="email">Email:</label>
             <input
             id="email"
             maxLength={40}
-            className="m-2 mb-4 ring-2 focus:ring-base-h ring-input-outline"
+            className="m-2 mb-4 w-4/5 mr-4 ring-2 focus:ring-base-h ring-input-outline"
             type="text"
             value={email}
             onChange={(e) => filterEmail(e)}
