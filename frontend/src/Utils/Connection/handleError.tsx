@@ -2,8 +2,11 @@ import axios from 'axios';
 
 const composeError = (error: Error) => {
     if (axios.isAxiosError(error)) {
-      console.error("Axios error:", error.message);
+      console.error("Axios error:", error.message, "Error status:", error.status);
     switch(error.status){
+        case undefined:
+            error.message = "Něco se pokazilo.";
+            return error;
         case 408:
             error.message = "Server není dostupný, prosím zkuste to později.";
             return error;
@@ -11,6 +14,9 @@ const composeError = (error: Error) => {
         case 401:
             error.message = "Špatné heslo.";
             return error;
+
+        
+        
     }
 
       console.error("Axios error:", error.message);
@@ -18,10 +24,9 @@ const composeError = (error: Error) => {
     }
     else{
         console.error("Unexpected error:", error);
-        error.message = "Something went wrong."
+        error.message = "Něco se pokazilo."
+        return error
     }
-
-    return error
 }
 
 export { composeError }

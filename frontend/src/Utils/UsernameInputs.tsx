@@ -113,12 +113,12 @@ export const PasswordField = ({ form, hideInstructions = false , passwordAgainCo
 
     const togglePasswordAgainVisibility = () => {
         if (showPasswordAgain){
-        setShowPasswordAgain(false);
-        setPasswordTypeAgain("password");
+            setShowPasswordAgain(false);
+            setPasswordTypeAgain("password");
         }
         else{
-        setShowPasswordAgain(true);
-        setPasswordTypeAgain("text");
+            setShowPasswordAgain(true);
+            setPasswordTypeAgain("text");
         }
     }
 
@@ -128,18 +128,18 @@ export const PasswordField = ({ form, hideInstructions = false , passwordAgainCo
         const value = e.target.value;
 
         if (value === "") {
-        setPassword("");
-        setPasswordError(null);
-        /*remove red color for error*/
-        removeErrorStyles(target);
-        return;
+            setPassword("");
+            setPasswordError(null);
+            /*remove red color for error*/
+            removeErrorStyles(target);
+            return;
         }
 
         const numberCheck = /\d/g;
         const upperCaseCheck = /\p{Lu}/gu;
         const xssCheck = /<.+>/g;
 
-        if (upperCaseCheck.test(value) && numberCheck.test(value) && value.length >= 8 && xssCheck.test(value) == false){
+        if (upperCaseCheck.test(value) && numberCheck.test(value) && value.length >= 8 && xssCheck.test(value) === false){
             setPassword(value);
             setPasswordError(null);
 
@@ -147,7 +147,7 @@ export const PasswordField = ({ form, hideInstructions = false , passwordAgainCo
             removeErrorStyles(target);  
             return;
         } 
-        else if (hideInstructions = true){
+        else if (hideInstructions === true){
             setPassword(value);
             return
         }

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { reroute } from "../Utils/reroute.tsx";
 import { useNavigate } from 'react-router-dom';
 import { composeError } from '../Utils/Connection/handleError.tsx';
 import './form.css'
@@ -23,6 +24,7 @@ const Login: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    console.log("Passed")
     if (passwordError === null && emailError === null) {
       setLoading(true);
       try {
@@ -97,24 +99,14 @@ const Login: React.FC = () => {
     else{
       setEmailResetPasswordError("Použijte validní email.");
     }
-  }
-
-  const rerouteToCreateAccount = () => {
-    try {
-      navigate('/create_account');
-    } catch (error) {
-      // Optionally handle navigation errors here, e.g., log or set an error state
-      console.error("Navigation error:", error);
-    }
-  }
-  
+  }  
   
   return (
     <div className="absolute top-0 left-0 bg-background w-screen min-h-screen">
       <div className="mt-[10vh] mx-auto container bg-background-400 text-text-base">
         <h1 className="text-h1 font-extrabold text-center mb-5 text-color-h1">Přihlas se do Zápisků!</h1>
         <p className="my-4">Use default user for development: <span className="font-bold">admin</span> and password: <span className="font-bold">password</span></p>
-        <form onSubmit={handleSubmit} autoComplete="on">
+        <form onSubmit={(e) => {handleSubmit(e)}} autoComplete="on">
           
           <EmailField form={form} />
 
@@ -132,7 +124,7 @@ const Login: React.FC = () => {
 
         <form onSubmit={filterEmail} autoComplete="on">
           <div id="button-container">
-            <button onClick={rerouteToCreateAccount} className="bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded w-1/2" type="button">
+            <button onClick={() => {reroute('/login/create_account', navigate)}} className="bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded w-1/2" type="button">
               Vytvořit nový účet
             </button>
             <button className="bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded w-1/2" type="submit">

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { reroute } from "../Utils/reroute.tsx";
+import { useNavigate } from 'react-router-dom';
 import './form.css'
 import { composeError } from '../Utils/Connection/handleError.tsx';
 import { BASE_URL } from "../Utils/Connection/axios_instance.tsx";
@@ -31,6 +32,9 @@ const CreateAccount: React.FC = () => {
         
           setUser(response.data);
           setLoading(false);
+          /*just a testing purpose navigate*/
+          reroute("/", navigate);
+          /*just a testing purpose navigate*/
         } 
       catch (error) {
         if (error instanceof Error){
@@ -38,6 +42,9 @@ const CreateAccount: React.FC = () => {
           if (err instanceof Error){
             setError(err.message);
           }
+          /*just a testing purpose navigate*/
+          reroute("/", navigate);
+          /*just a testing purpose navigate*/
         }
   
         setLoading(false);
@@ -48,14 +55,6 @@ const CreateAccount: React.FC = () => {
     }
   };
 
-  const rerouteToRegister = () => {
-    try {
-      navigate('/');
-    } catch (error) {
-      // Optionally handle navigation errors here, e.g., log or set an error state
-      console.error("Navigation error:", error);
-    }
-  }
   
   return (
     <div className="absolute top-0 left-0 bg-background w-screen min-h-screen">
@@ -83,7 +82,7 @@ const CreateAccount: React.FC = () => {
             <button className="bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded w-full" type="submit">
               Vytvořit účet
             </button>
-            <button onClick={rerouteToRegister} className="bg-base hover:bg-base-hover text-white font-bold px-4 py-2 rounded w-full" type="button">
+            <button onClick={() => {reroute("/login", navigate)}} className="bg-base hover:bg-base-hover text-white font-bold px-4 py-2 rounded w-full" type="button">
               Už mám účet a chci se přihlásit
             </button>
           </div>
