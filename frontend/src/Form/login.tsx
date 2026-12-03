@@ -6,7 +6,7 @@ import { composeError } from '../Utils/Connection/handleError.tsx';
 import './form.css'
 import { BASE_URL } from "../Utils/Connection/axios_instance.tsx";
 import { EmailField, PasswordField, useInputsHooks } from '../Utils/UsernameInputs.tsx';
-import { ModeButton } from '../Utils/handleDarkOrLightMode.tsx';
+import NavBar from '../Utils/navigationBar/navBar.tsx';
 
 const Login: React.FC = () => {
   const form = useInputsHooks();
@@ -138,7 +138,7 @@ const Login: React.FC = () => {
             <input
               id="email"
               maxLength={20}
-              className="m-2 ring-2 focus:ring-base-h dark:ring-neutral-200 my-4"
+              className="m-2 ring-2 focus:ring-base-h ring-input-outline my-4"
               type="email"
               value={emailResetPassword}
               onChange={(e) => setEmailResetPassword(e.target.value)}
@@ -159,7 +159,7 @@ const Login: React.FC = () => {
 
       </div>
       
-      <ModeButton />
+      <NavBar />
 
     </div>
   );

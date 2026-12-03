@@ -6,7 +6,7 @@ import './form.css'
 import { composeError } from '../Utils/Connection/handleError.tsx';
 import { BASE_URL } from "../Utils/Connection/axios_instance.tsx";
 import { EmailField, PasswordField, UsernameField, useInputsHooks } from '../Utils/UsernameInputs.tsx';
-import { ModeButton } from '../Utils/handleDarkOrLightMode.tsx';
+import NavBar from '../Utils/navigationBar/navBar.tsx';
 
 const CreateAccount: React.FC = () => {
   const form = useInputsHooks();
@@ -90,7 +90,7 @@ const CreateAccount: React.FC = () => {
 
       </div>
       
-      <ModeButton />
+      <NavBar />
 
     </div>
   );

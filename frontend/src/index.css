@@ -6,23 +6,27 @@
   --base-blue: oklch(51.1% 0.262 276.966);
   --base-hover: oklch(67.3% 0.182 276.935);
   --background: oklch(92.2% 0 none);
-  --backgroun-400: oklch(70.8% 0 none);
+  --background-400: oklch(91.887% 0.0001 271.152);
+  --background-bar: oklch(83.519% 0.00331 15.646);
   --text-base: oklch(30% 0 none);
   --base-highlight: oklch(48.407% 0.27372 274.371);
   --outline: oklch(51.017% 0.26191 276.948 / 0.896);
   --color-h1: oklch(46.968% 0.28914 271.288);
   --input-outline: oklch(34.458% 0.00004 271.152);
+  --bar-outline: oklch(34.458% 0.00004 271.152);
 }
 .dark {
   --base-blue: oklch(37.723% 0.17262 279.407);
   --base-hover: oklch(67.3% 0.182 276.935);
   --background: oklch(22.827% 0.05482 265.595);
   --background-400: oklch(25.763% 0.05302 267.301);
+  --background-bar: oklch(28.675% 0.07423 266.057);
   --text-base: oklch(92.2% 0 none);
   --base-highlight: oklch(48.788% 0.24541 277.369);
   --outline: oklch(51.017% 0.26191 276.948 / 0.896);
   --color-h1: oklch(98% 0 none);
   --input-outline: oklch(75.565% 0.00226 15.113);
+  --bar-outline: oklch(34.458% 0.00004 271.152);
 }
 
 @theme{
@@ -32,13 +36,15 @@
 @theme inline {
   --color-base: var(--base-blue);
   --color-background :var(--background);
-  --color-background-400 :var(--background-4);
+  --color-background-400 :var(--background-400);
   --color-base-hover :var(--base-hover);
   --color-text-base: var(--text-base);
   --color-base-h: var(--base-highlight);
   --color-outline: var(--outline);
   --color-color-h1: var(--color-h1);
   --color-input-outline: var(--input-outline);
+  --color-background-bar: var(--background-bar);
+  --color-bar-outline: var(--bar-outline);
 }
 
 /* General Reset */
