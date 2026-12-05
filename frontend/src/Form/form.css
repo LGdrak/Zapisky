@@ -37,7 +37,7 @@ input:focus{
     position: relative;
     top: -12px;
     left: 5px;
-    background-color: var(--background);
+    background-color: var(--background-400);
     margin: 0px;
     padding: 0px;   
 }
