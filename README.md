@@ -72,6 +72,8 @@ winget install OpenJS.NodeJS.LTS
 cd ..\frontend
 
 npm install
+
+cd ..\backend\app
 ```
 
 #### Pro Linux (Red-based distra)
@@ -96,6 +98,8 @@ sudo dnf install nodejs
 cd ../frontend
 
 npm install
+
+cd ../backend/app
 ```
 
 #### Pro macOS
@@ -120,6 +124,8 @@ winget install OpenJS.NodeJS.LTS
 cd ../frontend
 
 brew install node
+
+cd ../backend/app
 ```
 
 Po dokončení instalace lze backend Zapisků spustit z cesty Zapisky/backend/app příkazem:
