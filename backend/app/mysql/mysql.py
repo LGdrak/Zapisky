@@ -1,22 +1,23 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
+import config_parser
 
-username = "root"
-password = "sup3rPw#"
-host = "localhost"
-port = "3306"
-db_name = "Zapisky"
-DATABASE_URL = f"mysql+pymysql://{username}:{password}@{host}:{port}/{db_name}"
 
-engine = create_engine(DATABASE_URL)
+
+engine = create_engine(config_parser.config.get("DATABASE","DATABASE_URL"))
 
 Local_session = sessionmaker(bind=engine, autoflush = False)
 
 Base = declarative_base()
 
+
+# Try to connect to database
 def get_db():
-    db = Local_session()
     try:
+        db = Local_session()
         return db
     finally:
         db.close()
+
+
+

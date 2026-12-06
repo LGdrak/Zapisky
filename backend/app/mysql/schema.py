@@ -1,6 +1,8 @@
 from pydantic import BaseModel
 from datetime import datetime
 
+# Validation objects for database
+# Database needs an object with superclass BaseModel and specified attributes as allowed attributes.
 
 class InputValUser(BaseModel):
     id: str
