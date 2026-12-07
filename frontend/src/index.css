@@ -1,19 +1,52 @@
 /*taiwind and default colors configuration*/
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
-
+/*
 :root {
-  --base-blue: oklch(51.1% 0.262 276.966);
+  --base-blue: oklch(61.506% 0.12214 111.188);
+  --base-hover: oklch(68.435% 0.13617 111.465);
+  --background: oklch(79.12% 0.00409 106.834);
+  --background-400: oklch(87.188% 0.00534 106.799);
+  --background-bar: oklch(87.302% 0.0001 271.152);
+  --text-base: oklch(30% 0 none);
+  --base-highlight: oklch(77.394% 0.17053 112.053);
+  --outline: oklch(65.055% 0.14231 112.128);
+  --color-h1: oklch(65.055% 0.14231 112.128);
+  --input-outline: oklch(34.458% 0.00004 271.152);
+  --bar-outline: oklch(34.458% 0.00004 271.152);
+  --error-color: oklch(53.445% 0.21114 27.13);
+}
+.dark {
+  --base-blue: oklch(59.367% 0.12834 111.881);
+  --base-hover: oklch(65.055% 0.14231 112.128);
+  --background: oklch(17.643% 0.006 107.058);
+  --background-400: oklch(28.005% 0.04929 110.892);
+  --background-bar: oklch(28.005% 0.04929 110.892);
+  --text-base: oklch(92.2% 0 none);
+  --base-highlight: oklch(59.041% 0.1276 111.895);
+  --outline: oklch(59.367% 0.12834 111.881);
+  --color-h1: oklch(98% 0 none);
+  --input-outline: oklch(75.565% 0.00226 15.113);
+  --bar-outline: oklch(34.458% 0.00004 271.152);
+  --error-color: oklch(63.7% 0.237 25.331);
+}
+
+/*
+Blue color scheme back up
+*/
+:root {
+  --base-blue: oklch(55.797% 0.23231 281.054);
   --base-hover: oklch(67.3% 0.182 276.935);
   --background: oklch(92.2% 0 none);
   --background-400: oklch(91.887% 0.0001 271.152);
   --background-bar: oklch(87.302% 0.0001 271.152);
   --text-base: oklch(30% 0 none);
-  --base-highlight: oklch(48.407% 0.27372 274.371);
-  --outline: oklch(51.017% 0.26191 276.948 / 0.896);
-  --color-h1: oklch(46.968% 0.28914 271.288);
+  --base-highlight: oklch(61.047% 0.21337 283.258);
+  --outline: oklch(71.771% 0.15013 287.222 / 0.896);
+  --color-h1: oklch(52.431% 0.24334 279.146);
   --input-outline: oklch(34.458% 0.00004 271.152);
   --bar-outline: oklch(34.458% 0.00004 271.152);
+  --error-color: oklch(67.769% 0.21064 22.035);
 }
 .dark {
   --base-blue: oklch(37.723% 0.17262 279.407);
@@ -24,10 +57,12 @@
   --text-base: oklch(92.2% 0 none);
   --base-highlight: oklch(48.788% 0.24541 277.369);
   --outline: oklch(51.017% 0.26191 276.948 / 0.896);
-  --color-h1: oklch(98% 0 none);
+  --color-h1: oklch(94.386% 0.00105 11.551);
   --input-outline: oklch(75.565% 0.00226 15.113);
   --bar-outline: oklch(34.458% 0.00004 271.152);
+  --error-color: oklch(63.7% 0.237 25.331);
 }
+
 
 @theme{
   --text-h1: 3em;
@@ -45,6 +80,7 @@
   --color-input-outline: var(--input-outline);
   --color-background-bar: var(--background-bar);
   --color-bar-outline: var(--bar-outline);
+  --color-error-color: var(--error-color);
 }
 
 /* General Reset */
@@ -85,7 +121,7 @@ button {
 
 /* Error Message */
 .error{
-  color: oklch(63.7% 0.237 25.331);
+  color: var(--error-color);
   font-size: 1rem;
   margin-top: -0.5rem;
 }

@@ -3,6 +3,7 @@ import { useState, type RefObject } from "react";
 import { reroute } from '../reroute';
 import { useNavigate } from "react-router-dom";
 import useOutsideClick from "../HandleOutsideClick";
+import Logo from "../../components/icons/ZapiskyLogo";
 
 
 const NavBar = () => {
@@ -13,9 +14,9 @@ const NavBar = () => {
 
             <SearchBar />
 
-            <div id="logo">
-                Zápisky logo
-            </div>
+            /*add outline*/
+
+            <Logo className="text-base text-xl"/>
 
             <div className="flex justify-end">
               <Menu />
