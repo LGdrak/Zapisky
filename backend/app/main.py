@@ -71,7 +71,7 @@ Expose FastAPI ports
 @app.put("/create_account")
 def create_account(params: payload_validation.InputCreateUser):
     if validate_new_user(params.params["email"]):
-        new_user: InputValUser = InputValUser(id=params.params["email"], name=params.params["username"], password=params.params["password"])
+        new_user: mysql.schema.InputValUser = mysql.schema.InputValUser(id=params.params["email"], name=params.params["username"], password=params.params["password"])
         add_user_to_db(new_user)
     else:
         raise HTTPException(status_code=409, detail="Email already in use.")

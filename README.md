@@ -79,9 +79,9 @@ npm install
 ```Shell
 cd Zapisky/backend
 
-python -m venv env
+python -m venv venv
 
-source env/bin/activate
+source venv/bin/activate
 
 pip install fastapi "uvicorn[standard]"
 
@@ -103,9 +103,9 @@ npm install
 ```Shell
 cd Zapisky\backend
 
-python -m venv env
+python -m venv venv
 
-env\Scripts\activate
+venv\Scripts\activate
 
 pip install fastapi "uvicorn[standard]"
 

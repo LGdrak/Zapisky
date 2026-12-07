@@ -9,7 +9,7 @@ def initiate_cofig_parser() -> configparser.ConfigParser:
     """
 
     config: configparser.ConfigParser = configparser.ConfigParser()
-    config.read(f"{Path(__file__).parent.parent.parent}/config.ini")
+    config.read(f"{Path(__file__).parent}/config.ini")
     return config
 
 
