@@ -18,7 +18,7 @@ const NavBar = () => {
 
             <Logo className="text-base text-xl"/>
 
-            <div className="flex justify-end">
+            <div className="flex justify-end mr-4">
               <Menu />
               <AccountBtn />
             </div>
@@ -70,7 +70,7 @@ export const SearchBar = () => {
     <input
         id="username"
         maxLength={40}
-        className="m-2 w-2/5 mb-4 mr-4 ring-2 focus:ring-base-h ring-input-outline"
+        className="m-2 w-2/5 h-8 mb-4 mr-4 ring-2 focus:ring-base-h ring-input-outline"
         type="text"
         value={"Work in progress..."}
         autoComplete="username"

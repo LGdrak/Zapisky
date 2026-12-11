@@ -57,7 +57,7 @@ const CreateAccount: React.FC = () => {
 
   
   return (
-    <div className="absolute top-0 left-0 bg-background w-screen min-h-screen">
+    <div className="absolute top-0 left-0 bg-linear-to-br from-gradient-blue via-background to-background w-screen min-h-screen">
 
       <div className="mt-[10vh] mx-auto container bg-background-400 text-text-base">
 

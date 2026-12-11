@@ -1,9 +1,42 @@
 /*taiwind and default colors configuration*/
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+
+:root {
+  --base-color: oklch(55.797% 0.23231 281.054);
+  --gradient: oklch(73.471% 0.13145 287.686);
+  --base-hover: oklch(67.3% 0.182 276.935);
+  --background: oklch(81.021% 0.00334 15.708);
+  --background-400: oklch(85.61% 0.00218 14.747);
+  --background-bar: oklch(88.074% 0.00217 14.655);
+  --text-base: oklch(30% 0 none);
+  --base-highlight: oklch(61.047% 0.21337 283.258);
+  --outline: oklch(71.771% 0.15013 287.222 / 0.896);
+  --color-h1: oklch(52.431% 0.24334 279.146);
+  --input-outline: oklch(34.458% 0.00004 271.152);
+  --bar-outline: oklch(34.458% 0.00004 271.152);
+  --error-color: oklch(67.769% 0.21064 22.035);
+}
+.dark {
+  --base-color: oklch(40.045% 0.16459 281.091);
+  --gradient: oklch(17.801% 0.04801 263.07);
+  --base-hover: oklch(47.974% 0.13327 276.077);
+  --background: oklch(27.182% 0.06401 266.088);
+  --background-400: oklch(25.763% 0.05302 267.301);
+  --background-bar: oklch(28.675% 0.07423 266.057);
+  --text-base: oklch(92.2% 0 none);
+  --base-highlight: oklch(48.788% 0.24541 277.369);
+  --outline: oklch(51.017% 0.26191 276.948 / 0.896);
+  --color-h1: oklch(94.386% 0.00105 11.551);
+  --input-outline: oklch(75.565% 0.00226 15.113);
+  --bar-outline: oklch(34.458% 0.00004 271.152);
+  --error-color: oklch(63.7% 0.237 25.331);
+}
+
 /*
 :root {
-  --base-blue: oklch(61.506% 0.12214 111.188);
+  --base-color: oklch(61.506% 0.12214 111.188);
   --base-hover: oklch(68.435% 0.13617 111.465);
   --background: oklch(79.12% 0.00409 106.834);
   --background-400: oklch(87.188% 0.00534 106.799);
@@ -17,59 +50,28 @@
   --error-color: oklch(53.445% 0.21114 27.13);
 }
 .dark {
-  --base-blue: oklch(59.367% 0.12834 111.881);
-  --base-hover: oklch(65.055% 0.14231 112.128);
-  --background: oklch(17.643% 0.006 107.058);
-  --background-400: oklch(28.005% 0.04929 110.892);
-  --background-bar: oklch(28.005% 0.04929 110.892);
-  --text-base: oklch(92.2% 0 none);
+  --base-color: oklch(53.873% 0.1146 111.542);
+  --base-hover: oklch(57.731% 0.12519 111.957);
+  --background: oklch(15.434% 0.00002 271.152);
+  --background-400: oklch(23.545% 0.04388 111.321);
+  --background-bar: oklch(23.545% 0.04388 111.321);
+  --text-base: oklch(83.28% 0.00009 271.152);
   --base-highlight: oklch(59.041% 0.1276 111.895);
   --outline: oklch(59.367% 0.12834 111.881);
-  --color-h1: oklch(98% 0 none);
+  --color-h1: oklch(85.071% 0.0033 15.608);
   --input-outline: oklch(75.565% 0.00226 15.113);
   --bar-outline: oklch(34.458% 0.00004 271.152);
   --error-color: oklch(63.7% 0.237 25.331);
 }
-
-/*
-Blue color scheme back up
 */
-:root {
-  --base-blue: oklch(55.797% 0.23231 281.054);
-  --base-hover: oklch(67.3% 0.182 276.935);
-  --background: oklch(92.2% 0 none);
-  --background-400: oklch(91.887% 0.0001 271.152);
-  --background-bar: oklch(87.302% 0.0001 271.152);
-  --text-base: oklch(30% 0 none);
-  --base-highlight: oklch(61.047% 0.21337 283.258);
-  --outline: oklch(71.771% 0.15013 287.222 / 0.896);
-  --color-h1: oklch(52.431% 0.24334 279.146);
-  --input-outline: oklch(34.458% 0.00004 271.152);
-  --bar-outline: oklch(34.458% 0.00004 271.152);
-  --error-color: oklch(67.769% 0.21064 22.035);
-}
-.dark {
-  --base-blue: oklch(37.723% 0.17262 279.407);
-  --base-hover: oklch(67.3% 0.182 276.935);
-  --background: oklch(22.827% 0.05482 265.595);
-  --background-400: oklch(25.763% 0.05302 267.301);
-  --background-bar: oklch(28.675% 0.07423 266.057);
-  --text-base: oklch(92.2% 0 none);
-  --base-highlight: oklch(48.788% 0.24541 277.369);
-  --outline: oklch(51.017% 0.26191 276.948 / 0.896);
-  --color-h1: oklch(94.386% 0.00105 11.551);
-  --input-outline: oklch(75.565% 0.00226 15.113);
-  --bar-outline: oklch(34.458% 0.00004 271.152);
-  --error-color: oklch(63.7% 0.237 25.331);
-}
-
 
 @theme{
   --text-h1: 3em;
 }
 
 @theme inline {
-  --color-base: var(--base-blue);
+  --color-base: var(--base-color);
+  --color-gradient-blue: var(--gradient);
   --color-background :var(--background);
   --color-background-400 :var(--background-400);
   --color-base-hover :var(--base-hover);

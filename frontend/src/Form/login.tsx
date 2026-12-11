@@ -102,7 +102,7 @@ const Login: React.FC = () => {
   }  
   
   return (
-    <div className="absolute top-0 left-0 bg-background w-screen min-h-screen">
+    <div className="absolute top-0 left-0 bg-linear-to-br from-gradient-blue via-background to-background w-screen min-h-screen">
       <div className="mt-[10vh] mx-auto container bg-background-400 text-text-base">
         <h1 className="text-h1 font-extrabold text-center mb-5 text-color-h1">Přihlas se do Zápisků!</h1>
         <p className="my-4">Use default user for development: <span className="font-bold">admin</span> and password: <span className="font-bold">password</span></p>
