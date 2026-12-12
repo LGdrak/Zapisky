@@ -16,7 +16,6 @@ const Login: React.FC = () => {
   const [emailResetPasswordMessage, setEmailResetPasswordMessage] = useState<null | string>(null);
   const [emailResetPasswordLoading, setEmailResetPasswordLoading] = useState<true | false>(false)
   const [error, setError] = useState<null | string>(null);
-  const [user, setUser] = useState<string>("");
   const [loading, setLoading] = useState<true | false>(false)
   const navigate = useNavigate();
   
@@ -24,7 +23,6 @@ const Login: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    console.log("Passed")
     if (passwordError === null && emailError === null) {
       setLoading(true);
       try {
@@ -35,8 +33,19 @@ const Login: React.FC = () => {
           }
         })
         
-        setUser(response.data);
+        const data = response.data;
         setLoading(false);
+
+        localStorage.setItem("id", data.id || "unreachable");
+        localStorage.setItem("password", data.password || "unreachable");
+        localStorage.setItem("theme", data.theme || "light");
+        localStorage.setItem("profile_picture", data.profile_picture || "https://anatomy.app/media/full-skeleton-6652");
+        localStorage.setItem("is_logged_in", "true");
+
+        const user_updated = new CustomEvent("user_updated");
+
+        window.dispatchEvent(user_updated);
+
         } 
       catch (error) {
         if (error instanceof Error){
@@ -102,7 +111,7 @@ const Login: React.FC = () => {
   }  
   
   return (
-    <div className="absolute top-0 left-0 bg-linear-to-br from-gradient-blue via-background to-background w-screen min-h-screen">
+    <div className="absolute top-0 left-0 bg-linear-to-br from-gradient-blue via-background via-40% to-background w-screen min-h-screen">
       <div className="mt-[10vh] mx-auto container bg-background-400 text-text-base">
         <h1 className="text-h1 font-extrabold text-center mb-5 text-color-h1">Přihlas se do Zápisků!</h1>
         <p className="my-4">Use default user for development: <span className="font-bold">admin</span> and password: <span className="font-bold">password</span></p>
@@ -115,7 +124,6 @@ const Login: React.FC = () => {
           {/*handling request status and response */}
           {loading && <span className="text-green-600 italic pt-2">loading</span>}
           {error && <p className="error pt-4">{error}</p>}
-          <div>{user && <p className="pt-2">"Response: "{user}</p>}</div>
           
           <button className="bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded w-full" type="submit">
             Přihlásit se

@@ -14,6 +14,10 @@ const composeError = (error: Error) => {
         case 401:
             error.message = "Špatné heslo.";
             return error;
+            
+        case 404:
+            error.message = "Stránka neexistuje.";
+            return error;
 
         
         

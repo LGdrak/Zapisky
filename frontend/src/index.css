@@ -19,7 +19,7 @@
   --error-color: oklch(67.769% 0.21064 22.035);
 }
 .dark {
-  --base-color: oklch(40.045% 0.16459 281.091);
+  --base-color: oklch(42.063% 0.16792 281.813);
   --gradient: oklch(17.801% 0.04801 263.07);
   --base-hover: oklch(47.974% 0.13327 276.077);
   --background: oklch(27.182% 0.06401 266.088);

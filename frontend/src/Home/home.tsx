@@ -2,6 +2,7 @@ import './home.css';
 import NavBar from '../Utils/navigationBar/navBar';
 import MaterialPreview from '../material/materialPreview';
 import { SearchBar } from '../Utils/navigationBar/navBar';
+import Footer from './footer.tsx';
 
 const Home = () => {
 
@@ -9,15 +10,15 @@ const Home = () => {
         <div className="absolute top-0 left-0 bg-background w-screen min-h-screen text-text-base" id="home">
             <NavBar />
 
-            <div className='flex flex-col gap-8 bg-linear-to-br from-gradient-blue via-background to-background'>
+            <div className='flex flex-col gap-8 bg-linear-to-br from-gradient-blue via-background via-50% to-background mt-10'>
                 <div>
                     <h1 className='text-center text-text-base text-6xl mt-25'
-                    >Najdi všechny <span className='text-base'>Zápisky</span>.</h1>
-                    <p className='w-[60%] ml-[25%] m-4 text-xl text-text-base'>Materiály z hodin, rozbory knih k maturitě, kartičky na procvičování a další materiály jsou zde ke stažení.<span className='text-base m-4'>Zadarmo!</span></p>
+                    >Najdi všechny <span className='text-base-h'>Zápisky</span>.</h1>
+                    <p className='w-[60%] ml-[25%] m-4 text-xl text-text-base'>Materiály z hodin, rozbory knih k maturitě, kartičky na procvičování a další materiály jsou zde ke stažení.<span className='text-base-h m-4'>Zadarmo!</span></p>
                 </div>
 
-                <div className='flex flex-col justify-center'>
-                    <p className='w-[60%] ml-[25%] m-4 text-xl text-text-base'>Nahrávej materiály, pomůžeš tím všem na stránce:</p>
+                <div className='flex flex-col justify-center w-[40%] mx-auto'>
+                    <p className=' m-4 text-xl text-text-base text-center'>Nahrávej materiály, pomůžeš tím všem na stránce:</p>
                     <div className='mx-auto'>
                         <button
                         className="bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded w-42">
@@ -26,9 +27,12 @@ const Home = () => {
                     </div>
                 </div>
 
-                <div className='ml-[27%] w-full'>
+            <div>
+                <p className=' m-4 text-xl text-text-base text-center'>Vyhledej si co potřebješ:</p>
+                <div className='ml-[29%] w-full'>
                     <SearchBar />
                 </div>
+            </div>
 
             </div>
             
@@ -36,6 +40,8 @@ const Home = () => {
             <PreviewTemplate title="Nové"/>
 
             <PreviewTemplate title="Nejlépe hodnocené" />
+
+            <Footer />
             
         </div>
     )

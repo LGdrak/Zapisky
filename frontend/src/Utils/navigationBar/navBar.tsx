@@ -1,5 +1,5 @@
 import { ModeButton } from "./handleDarkOrLightMode";
-import { useState, type RefObject } from "react";
+import { useState, useEffect,  type RefObject, use } from "react";
 import { reroute } from '../reroute';
 import { useNavigate } from "react-router-dom";
 import useOutsideClick from "../HandleOutsideClick";
@@ -81,12 +81,35 @@ export const SearchBar = () => {
 
 export const AccountBtn = () => {
   const navigate = useNavigate();
+  let is_logged_in = localStorage.getItem("is_logged_in");
+
+  const user_udate_handler = () => {
+    is_logged_in = localStorage.getItem("is_logged_in");
+  }
+
+  useEffect(() => {
+    /*check if user isn't already saved */
+    user_udate_handler();
+
+    window.addEventListener("user_updated", user_udate_handler);
+    return () => window.removeEventListener("user_updated", user_udate_handler);
+  }, []);
+
+  if (is_logged_in === "true") {
+      const profile_picture = localStorage.getItem("profile_picture");
+      return(
+        <img className="rounded w-12 h-12 m-1 ring-2" onClick={() => {reroute("/account", navigate)}} src={profile_picture || "https://anatomy.app/media/full-skeleton-6652"}>
+        </img>
+      )
+    }
+    else{
+      return(
+        <button onClick={() => {reroute("/login", navigate)}} 
+        className="bg-base hover:bg-base-hover text-white font-bold 
+        px-4 rounded w-32 h-12" type="button">
+            Přihlásit se!
+        </button>
+      )
+    }
   
-  return(
-    <button onClick={() => {reroute("/login", navigate)}} 
-    className="bg-base hover:bg-base-hover text-white font-bold 
-    px-4 rounded w-32 h-12" type="button">
-        Přihlásit se!
-    </button>
-  )
 }

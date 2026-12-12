@@ -12,7 +12,6 @@ const CreateAccount: React.FC = () => {
   const form = useInputsHooks();
   const { username, usernameError, emailError, passwordAgainError, passwordError, email, password } = form;
   const [error, setError] = useState<null | string>(null);
-  const [user, setUser] = useState<string>("");
   const [loading, setLoading] = useState<true | false>(false)
   const navigate = useNavigate();
   
@@ -22,7 +21,7 @@ const CreateAccount: React.FC = () => {
     if(usernameError === null && emailError === null && passwordError === null && passwordAgainError === null){
       setLoading(true);
       try {
-        const response = await axios.put(BASE_URL + '/create_account', {
+        await axios.put(BASE_URL + '/create_account', {
         params: {
           username: `${username}`,
           email: `${email}`,
@@ -30,11 +29,9 @@ const CreateAccount: React.FC = () => {
         }
         })
         
-          setUser(response.data);
           setLoading(false);
-          /*just a testing purpose navigate*/
-          reroute("/", navigate);
-          /*just a testing purpose navigate*/
+          /*if server doesn't throw an error, reroute to login*/
+          reroute("/login", navigate);
         } 
       catch (error) {
         if (error instanceof Error){
@@ -42,9 +39,6 @@ const CreateAccount: React.FC = () => {
           if (err instanceof Error){
             setError(err.message);
           }
-          /*just a testing purpose navigate*/
-          reroute("/", navigate);
-          /*just a testing purpose navigate*/
         }
   
         setLoading(false);
@@ -57,7 +51,7 @@ const CreateAccount: React.FC = () => {
 
   
   return (
-    <div className="absolute top-0 left-0 bg-linear-to-br from-gradient-blue via-background to-background w-screen min-h-screen">
+    <div className="absolute top-0 left-0 bg-linear-to-br from-gradient-blue via-background via-40% to-background w-screen min-h-screen">
 
       <div className="mt-[10vh] mx-auto container bg-background-400 text-text-base">
 
@@ -76,7 +70,6 @@ const CreateAccount: React.FC = () => {
           {/*handling request status and response */}
           {loading && <span className="text-green-600 italic pt-2">loading</span>}
           {error && <p className="error pt-4">{error}</p>}
-          <div>{user && <p className="pt-2">"Response: "{user}</p>}</div>
           
           <div>
             <button className="bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded w-full" type="submit">

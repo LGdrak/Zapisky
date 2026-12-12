@@ -2,9 +2,9 @@ import { useState } from "react";
 
 export const ModeButton = () => {
   const [mode, setMode] = useState<"tmavý" | "světlý">(
-    document.documentElement.classList.contains("dark")
-      ? "tmavý"
-      : "světlý"
+    document.body.classList.contains("dark")
+      ? "světlý"
+      : "tmavý"
   );
 
     const handleClick = () => {
