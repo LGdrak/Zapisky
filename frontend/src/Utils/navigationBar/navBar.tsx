@@ -8,7 +8,7 @@ import Logo from "../../components/icons/ZapiskyLogo";
 
 const NavBar = () => {
     return(
-        <div className="fixed top-0 left-0 w-screen h-18 bg-background-bar text-text-base ring-2 ring-bar-outline p-2
+        <div className="fixed z-30 top-0 left-0 w-screen h-18 bg-background-bar text-text-base ring-2 ring-bar-outline p-2
         flex justify-between
         ">
 
@@ -58,6 +58,8 @@ export const Menu = () => {
         </button>
 
         <ModeButton />
+
+        <LogOutBtn />
       </div> : ""}
     </div>
   );
@@ -98,7 +100,7 @@ export const AccountBtn = () => {
   if (is_logged_in === "true") {
       const profile_picture = localStorage.getItem("profile_picture");
       return(
-        <img className="rounded w-12 h-12 m-1 ring-2" onClick={() => {reroute("/account", navigate)}} src={profile_picture || "https://anatomy.app/media/full-skeleton-6652"}>
+        <img className="rounded w-12 h-12 m-1 ring-2" onClick={() => {reroute("/account", navigate)}} src={profile_picture || "https://imgs.search.brave.com/wZT_YREyZAn5aBunhCzcEvOa64N74R1KcR153fEA4W4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA5LzEwLzgyLzI3/LzM2MF9GXzkxMDgy/MjcyOV8ybnM0c1hx/eksyQW5QRFdra0lM/WWFtZDNBN2FpT3BV/TS5qcGc"}>
         </img>
       )
     }
@@ -111,5 +113,39 @@ export const AccountBtn = () => {
         </button>
       )
     }
+  
+}
+
+export const LogOutBtn = () => {
+  const navigate = useNavigate();
+
+  const log_out = () => {
+    localStorage.setItem("id", "undefined");
+    localStorage.setItem("password", "undefined");
+    localStorage.setItem("theme", "undefined");
+    localStorage.setItem("profile_picture", "undefined");
+    localStorage.setItem("is_logged_in", "false");
+
+    const user_updated = new CustomEvent("user_updated");
+
+    window.dispatchEvent(user_updated);
+
+    reroute("/" , navigate)
+  }
+
+  if (localStorage.getItem("is_logged_in") === "true"){
+    return(
+      <button onClick={log_out} 
+      className="bg-base hover:bg-error-color text-white font-bold 
+      px-4 rounded w-32 h-12" type="button">
+          Odhlásit se
+      </button>
+    )
+  }
+  else{
+    return(
+      <AccountBtn />
+    )
+  }
   
 }

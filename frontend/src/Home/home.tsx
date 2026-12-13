@@ -3,6 +3,10 @@ import NavBar from '../Utils/navigationBar/navBar';
 import MaterialPreview from '../material/materialPreview';
 import { SearchBar } from '../Utils/navigationBar/navBar';
 import Footer from './footer.tsx';
+import { BASE_URL } from "../Utils/Connection/axios_instance.tsx";
+import axios from "axios";
+import { composeError } from '../Utils/Connection/handleError.tsx';
+import { useEffect, useState } from 'react';
 
 const Home = () => {
 
@@ -27,19 +31,20 @@ const Home = () => {
                     </div>
                 </div>
 
-            <div>
-                <p className=' m-4 text-xl text-text-base text-center'>Vyhledej si co potřebješ:</p>
-                <div className='ml-[29%] w-full'>
-                    <SearchBar />
+                <div>
+                    <p className=' m-4 text-xl text-text-base text-center'>Vyhledej si co potřebješ:</p>
+                    <div className='ml-[29%] w-full'>
+                        <SearchBar />
+                    </div>
                 </div>
-            </div>
 
             </div>
             
+            <div className='flex flex-col justify-around items-center w-full'>
+                <PreviewTemplate title="Nové"/>
 
-            <PreviewTemplate title="Nové"/>
-
-            <PreviewTemplate title="Nejlépe hodnocené" />
+                <PreviewTemplate title="Nejlépe hodnocené" />
+            </div>
 
             <Footer />
             
@@ -47,23 +52,67 @@ const Home = () => {
     )
 }
 
-const PreviewRow = () =>{
-    return(
-        <div className='flex gap-3'>
-            <MaterialPreview />
-            <MaterialPreview />
-            <MaterialPreview />
-        </div>
-    )
-}
-
 const PreviewTemplate = ({ title }: { title: string }) => {
+
+    const get_materials_to_display = async (title: string) => {
+        try {
+            /*
+            const response = await axios.get(BASE_URL + '/materialPreview' + title)
+
+            const data = response.data;\
+            */
+
+            const data = Array(9).fill({title: "Michal",
+                description: "I suck",
+                user_id: "my@mail.67",
+                profile_picture: "https://minecraftcup.cz/wp-content/gallery/minecraftcup-2023/thumbs/thumbs_IMG_3989.jpeg",
+                user_score: "0/10",
+                material_score: "1/10",
+                material_link: null,
+                preview_link: ""});
+
+            return data;
+            
+        } catch (error) {
+            if (error instanceof Error){
+                if (error instanceof Error){
+                    const err = composeError(error)
+                    if (err instanceof Error){
+                        return(undefined)
+                    }
+                }
+            }
+        }
+    }
+
+    const [fetched_materials, setFetchedMaterials] = useState<Awaited<ReturnType<typeof get_materials_to_display>>>(undefined);
+
+    useEffect(() => {
+        get_materials_to_display(title).then((materials) => {
+            setFetchedMaterials(materials);
+        });
+    }, [title]);
+
     return(
-        <div className='p-8 mx-40 my-8 flex flex-col justify-evenly bg-background-400 card'>
-            <h2 className='text-4xl mb-4'>{title}</h2>
-            <div className='flex flex-col gap-3 mb-4'>
-                <PreviewRow />
-                <PreviewRow />
+        <div className='p-8 w-[70%] my-8 flex flex-col justify-around items-left bg-background-400 card'>
+            <h2 className='text-5xl mb-6 text-color-h1'>{title}</h2>
+            <div className='flex flex-wrap gap-3 mb-4 justify-center'>
+                {title === null ? (
+                    <p>title wasn't given</p>
+                ) : (
+                    fetched_materials === undefined ? <p className='error'>err.message</p> : 
+                    fetched_materials?.map((material, index) => (
+                        <MaterialPreview key={title + index}
+                        title={material?.title}
+                        description={material?.description}
+                        user_id={material?.user_id}
+                        profile_picture={material?.profile_picture}
+                        user_score={material?.user_score}
+                        material_score={material?.material_score}
+                        material_link={material?.material_link}
+                        preview_link={material?.preview_link} />
+                    ))
+                )}
             </div>
             <div className='flex justify-center'>
                 <button className="bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded w-40" type="button">

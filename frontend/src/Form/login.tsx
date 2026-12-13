@@ -26,6 +26,7 @@ const Login: React.FC = () => {
     if (passwordError === null && emailError === null) {
       setLoading(true);
       try {
+        
         const response = await axios.get(BASE_URL + '/login', {
           auth: {
             username: `${email}`,
@@ -34,17 +35,29 @@ const Login: React.FC = () => {
         })
         
         const data = response.data;
+        /*
+        mock data
+
+       const data = {
+        id: email,
+        password: password,
+        theme: "dark",
+        "profile_picture": "https://lh3.googleusercontent.com/a/ACg8ocL7244AEbMwcUOYoUzGSOeU-hfoiWf7hqKWNaNAEyUTWP0ap3w=s288-c-no"
+       }
+       */
         setLoading(false);
 
-        localStorage.setItem("id", data.id || "unreachable");
-        localStorage.setItem("password", data.password || "unreachable");
+        localStorage.setItem("id", data.id || "undefined");
+        localStorage.setItem("password", data.password || "undefined");
         localStorage.setItem("theme", data.theme || "light");
-        localStorage.setItem("profile_picture", data.profile_picture || "https://anatomy.app/media/full-skeleton-6652");
+        localStorage.setItem("profile_picture", data.profile_picture || "https://imgs.search.brave.com/wZT_YREyZAn5aBunhCzcEvOa64N74R1KcR153fEA4W4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA5LzEwLzgyLzI3/LzM2MF9GXzkxMDgy/MjcyOV8ybnM0c1hx/eksyQW5QRFdra0lM/WWFtZDNBN2FpT3BV/TS5qcGc");
         localStorage.setItem("is_logged_in", "true");
 
         const user_updated = new CustomEvent("user_updated");
 
         window.dispatchEvent(user_updated);
+
+        reroute("/", navigate);
 
         } 
       catch (error) {
