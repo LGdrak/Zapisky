@@ -1,3 +1,4 @@
+import { type MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { reroute } from "../Utils/reroute";
 
@@ -7,7 +8,7 @@ const MaterialPreview = ({ title, description, user_id, profile_picture, user_sc
     const navigate = useNavigate();
     
     return(
-        <div className="border w-60 min-w-60 p-4 rounded-xl relative z-10">
+        <div className="border w-60 min-w-60 p-4 rounded-xl relative z-10 transition-all transition-discrete hover:scale-105" onClick={() => {reroute("/search:" + material_link, navigate)}}>
             <h1 className="text-base-h text-2xl">{title || "Zápisek"}</h1>
             <UserAvatar user_id={user_id} profile_picture={profile_picture} user_score={user_score} />
             <p className="w-40 ml-2">{description || "Dokonale poeticky zpracovaný zápisek básně Balada o prdu."}</p>
@@ -21,9 +22,14 @@ const MaterialPreview = ({ title, description, user_id, profile_picture, user_sc
 export const UserAvatar = ({ user_id, profile_picture, user_score}: { user_id: string; profile_picture: string; user_score: string }) => {
     const navigate = useNavigate();
 
+    const reroute_to_user_account = (e: React.MouseEvent, user_id: string) => {
+        e.stopPropagation();
+        reroute("/search:" + user_id, navigate);
+    }
+
     return(
-        <div className="absolute top-2 right-2 text-center">
-            <img className="rounded w-12 h-12 m-1 ring-2 " onClick={() => {reroute("/account:" + user_id, navigate)}} src={profile_picture || "https://lh3.googleusercontent.com/a/ACg8ocL7244AEbMwcUOYoUzGSOeU-hfoiWf7hqKWNaNAEyUTWP0ap3w=s288-c-no"}></img>
+        <div className="absolute top-2 right-2 text-center transition-all transition-discrete hover:-translate-y-2">
+            <img className="rounded w-12 h-12 m-1 ring-2 " onClick={(e) => {reroute_to_user_account(e, user_id)}} src={profile_picture || "https://lh3.googleusercontent.com/a/ACg8ocL7244AEbMwcUOYoUzGSOeU-hfoiWf7hqKWNaNAEyUTWP0ap3w=s288-c-no"}></img>
             {/* this number will represent a score the person has as reliabilty. There will alse be added a score for the material itself in the future (that means when the actual backend will work and i can implement it) */}
             <p>{user_score || "10/10"}</p>
         </div>

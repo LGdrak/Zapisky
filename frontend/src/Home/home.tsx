@@ -52,16 +52,40 @@ const Home = () => {
     )
 }
 
+type MaterialPreviewData = {
+    title: string;
+    description: string;
+    user_id: string;
+    profile_picture: string;
+    user_score: string;
+    material_score: string;
+    material_link: string;
+    preview_link: string;
+};
+
+type MaterialArray = {
+    error: boolean;
+    error_message?: string;
+    materials_array?: MaterialPreviewData[];
+}
+
 const PreviewTemplate = ({ title }: { title: string }) => {
 
-    const get_materials_to_display = async (title: string) => {
+    const [fetched_materials, setFetchedMaterials] = useState<MaterialArray | undefined>(undefined);
+
+    const get_materials_to_display = async (title: string): Promise<MaterialArray | undefined> => {
         try {
             /*
-            const response = await axios.get(BASE_URL + '/materialPreview' + title)
+            const response = await axios.get<MaterialPreviewData[]>(BASE_URL + '/materialPreview/' + title, {
+                params: {
+                    id: fetched_materials?.materials_array?.map((material) => material.material_link)
+                        .filter((link): link is string => typeof link === "string")
+                }
+            })
 
-            const data = response.data;\
-            */
-
+            const data: MaterialPreviewData[] = response.data;
+            
+*/
             const data = Array(9).fill({title: "Michal",
                 description: "I suck",
                 user_id: "my@mail.67",
@@ -71,21 +95,30 @@ const PreviewTemplate = ({ title }: { title: string }) => {
                 material_link: null,
                 preview_link: ""});
 
-            return data;
+
+            const result: MaterialArray = {
+                error: false,
+                materials_array: data
+            }
+
+            return result;
             
         } catch (error) {
             if (error instanceof Error){
                 if (error instanceof Error){
                     const err = composeError(error)
                     if (err instanceof Error){
-                        return(undefined)
+                        return(
+                            {
+                                error: true,
+                                error_message: err.message
+                            }
+                        )
                     }
                 }
             }
         }
     }
-
-    const [fetched_materials, setFetchedMaterials] = useState<Awaited<ReturnType<typeof get_materials_to_display>>>(undefined);
 
     useEffect(() => {
         get_materials_to_display(title).then((materials) => {
@@ -96,12 +129,12 @@ const PreviewTemplate = ({ title }: { title: string }) => {
     return(
         <div className='p-8 w-[70%] my-8 flex flex-col justify-around items-left bg-background-400 card'>
             <h2 className='text-5xl mb-6 text-color-h1'>{title}</h2>
-            <div className='flex flex-wrap gap-3 mb-4 justify-center'>
+            <div className='flex flex-wrap gap-4 mb-4 justify-center'>
                 {title === null ? (
                     <p>title wasn't given</p>
                 ) : (
-                    fetched_materials === undefined ? <p className='error'>err.message</p> : 
-                    fetched_materials?.map((material, index) => (
+                    fetched_materials?.error === true ? <p className='error'>fetched_materials?.error_message</p> : 
+                    fetched_materials?.materials_array?.map((material, index) => (
                         <MaterialPreview key={title + index}
                         title={material?.title}
                         description={material?.description}

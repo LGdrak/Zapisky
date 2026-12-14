@@ -21,7 +21,7 @@
 .dark {
   --base-color: oklch(42.063% 0.16792 281.813);
   --gradient: oklch(17.801% 0.04801 263.07);
-  --base-hover: oklch(47.974% 0.13327 276.077);
+  --base-hover: oklch(24.337% 0.06909 277.628);
   --background: oklch(27.182% 0.06401 266.088);
   --background-400: oklch(25.763% 0.05302 267.301);
   --background-bar: oklch(28.675% 0.07423 266.057);
