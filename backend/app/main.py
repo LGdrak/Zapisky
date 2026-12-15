@@ -20,16 +20,16 @@ import mysql.mysql
 app: FastAPI = FastAPI()
 security = HTTPBasic()
 
-def run():
-    Base.metadata.create_all(bind=engine)
 
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["http://localhost:5173"], 
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
+Base.metadata.create_all(bind=engine)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"], 
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 def get_current_username(credentials: HTTPBasicCredentials = Depends(security)):
@@ -84,5 +84,5 @@ def login(auth: payload_validation.InputLoginUser):
         raise HTTPException(status_code=409, detail="Incorrect email or password.")
 
 
-if __name__ == "__main__":
-    run()
+#if __name__ == "__main__":
+#    run()
