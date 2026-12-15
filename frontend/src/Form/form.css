@@ -50,15 +50,3 @@ input:focus{
 .error-red{
     box-shadow: oklch(63.7% 0.237 25.331);
 }
-
-@media screen and (max-width <= 650px) {
-    .container{
-        font-size: 0.9rem;
-    }
-}
-
-@media screen and (width >= 1500px) {
-    .container{
-        font-size: 1.1rem;
-    }
-}

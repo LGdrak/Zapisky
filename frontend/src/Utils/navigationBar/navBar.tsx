@@ -4,7 +4,7 @@ import { reroute } from '../reroute';
 import { useNavigate } from "react-router-dom";
 import useOutsideClick from "../HandleOutsideClick";
 import Logo from "../../components/icons/ZapiskyLogo";
-
+import Button from "../button";
 
 const NavBar = () => {
     return(
@@ -14,13 +14,13 @@ const NavBar = () => {
 
             <SearchBar />
 
-            /*add outline*/
-
-            <Logo className="text-base text-xl"/>
+            <div className="bg-blue-950 rounded-full h-14 w-14 ring-2 ring-black flex justify-center items-center">
+              <Logo className="text-base text-l mt-1.5 ml-0.5"/>
+            </div>
 
             <div className="flex justify-end mr-4">
               <Menu />
-              <AccountBtn />
+              <AccountBtn disapear_on_small_screens={true} />
             </div>
 
         </div>
@@ -44,18 +44,18 @@ export const Menu = () => {
   const ref = useOutsideClick(handleClickOutside)
 
   return (
-    <div ref={ref as unknown as RefObject<HTMLDivElement>} className="bg-background-bar">
-      <button onClick={handleOpen}
-      className="bg-base hover:bg-base-hover text-white font-bold 
-            px-4 rounded w-22 h-12" type="button">MENU</button>
+    <div ref={ref as unknown as RefObject<HTMLDivElement>} className="relative bg-background-bar">
+      <Button text="MENU" on_click={handleOpen} styles="w-22 h-12" />
       {open ? 
-      <div className="flex flex-col bg-background-bar absolute">
+      <div className="flex flex-col gap-1 bg-background-bar absolute right-0 top-15">
 
-        <button onClick={() => {reroute("/", navigate)}} 
-            className="bg-base hover:bg-base-hover text-white font-bold 
-            px-4 rounded w-32 h-12" type="button">
-                Domů
-        </button>
+        <Button text="Domů" on_click={() => {reroute("/", navigate)}}  />
+        
+        <Button text="O nás" on_click={() => {reroute("/about", navigate)}}  />
+
+        <Button text="Vyhledávání" on_click={() => {reroute("/search", navigate)}}  />
+
+        <Button text="Nahraj zápisek" styles="w-32 h-14 text-sm/4.5" on_click={() => {reroute("/create_material", navigate)}}  />
 
         <ModeButton />
 
@@ -72,7 +72,7 @@ export const SearchBar = () => {
     <input
         id="username"
         maxLength={40}
-        className="m-2 w-2/5 h-8 mb-4 mr-4 ring-2 focus:ring-base-h ring-input-outline"
+        className="m-2 w-2/5 h-8 mb-4 mr-4 mt-3 ring-2 focus:ring-base-h ring-input-outline"
         type="text"
         value={"Work in progress..."}
         autoComplete="username"
@@ -81,7 +81,7 @@ export const SearchBar = () => {
   )
 }
 
-export const AccountBtn = () => {
+export const AccountBtn = ({ disapear_on_small_screens=false } : { disapear_on_small_screens?: Boolean }) => {
   const navigate = useNavigate();
   let is_logged_in = localStorage.getItem("is_logged_in");
 
@@ -106,11 +106,7 @@ export const AccountBtn = () => {
     }
     else{
       return(
-        <button onClick={() => {reroute("/login", navigate)}} 
-        className="bg-base hover:bg-base-hover text-white font-bold 
-        px-4 rounded w-32 h-12" type="button">
-            Přihlásit se!
-        </button>
+        <Button text="Přihlásit se!" on_click={() => {reroute("/login", navigate)}} styles={disapear_on_small_screens ? "max-sm:hidden" : "w-32 h-12"} />
       )
     }
   
@@ -135,11 +131,7 @@ export const LogOutBtn = () => {
 
   if (localStorage.getItem("is_logged_in") === "true"){
     return(
-      <button onClick={log_out} 
-      className="bg-base hover:bg-error-color text-white font-bold 
-      px-4 rounded w-32 h-12" type="button">
-          Odhlásit se
-      </button>
+      <Button text="Odhlásit se" on_click={log_out} />
     )
   }
   else{

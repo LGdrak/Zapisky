@@ -7,6 +7,7 @@ import { composeError } from '../Utils/Connection/handleError.tsx';
 import { BASE_URL } from "../Utils/Connection/axios_instance.tsx";
 import { EmailField, PasswordField, UsernameField, useInputsHooks } from '../Utils/UsernameInputs.tsx';
 import NavBar from '../Utils/navigationBar/navBar.tsx';
+import Button from "../Utils/button.tsx";
 
 const CreateAccount: React.FC = () => {
   const form = useInputsHooks();
@@ -53,9 +54,9 @@ const CreateAccount: React.FC = () => {
   return (
     <div className="absolute top-0 left-0 bg-linear-to-br from-gradient-blue via-background via-40% to-background w-screen min-h-screen">
 
-      <div className="mt-[10vh] mx-auto container bg-background-400 text-text-base">
+      <div className="mt-[10vh] max-sm:mt-[20vh] mx-auto container bg-background-400 text-text-base">
 
-        <h1 className="text-h1 font-extrabold text-center mb-5 text-color-h1">Vytvoř si nový účet</h1>
+        <h1 className="text-h1 max-sm:text-4xl font-extrabold text-center mb-5 max-sm:mb-10 text-color-h1">Vytvoř si nový účet</h1>
 
         <form onSubmit={handleSubmit} autoComplete="on ">
 
@@ -72,12 +73,9 @@ const CreateAccount: React.FC = () => {
           {error && <p className="error pt-4">{error}</p>}
           
           <div>
-            <button className="bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded w-full" type="submit">
-              Vytvořit účet
-            </button>
-            <button onClick={() => {reroute("/login", navigate)}} className="bg-base hover:bg-base-hover text-white font-bold px-4 py-2 rounded w-full" type="button">
-              Už mám účet a chci se přihlásit
-            </button>
+            <Button text="Vytvořit účet" type="submit" styles="w-full" />
+
+            <Button text="Už mám účet a chci se přihlásit" on_click={() => {reroute("/login", navigate)}} styles="w-full" />
           </div>
         </form>
 
