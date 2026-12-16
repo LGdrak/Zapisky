@@ -9,6 +9,7 @@
   --base-hover: oklch(67.3% 0.182 276.935);
   --background: oklch(81.021% 0.00334 15.708);
   --background-400: oklch(85.61% 0.00218 14.747);
+  --background-logo: oklch(81.799% 0.00109 12.494);
   --background-bar: oklch(88.074% 0.00217 14.655);
   --text-base: oklch(30% 0 none);
   --base-highlight: oklch(61.047% 0.21337 283.258);
@@ -24,6 +25,7 @@
   --base-hover: oklch(24.337% 0.06909 277.628);
   --background: oklch(27.182% 0.06401 266.088);
   --background-400: oklch(25.763% 0.05302 267.301);
+  --background-logo: oklch(24.311% 0.06372 265.346);
   --background-bar: oklch(28.675% 0.07423 266.057);
   --text-base: oklch(92.2% 0 none);
   --base-highlight: oklch(48.788% 0.24541 277.369);
@@ -33,37 +35,6 @@
   --bar-outline: oklch(34.458% 0.00004 271.152);
   --error-color: oklch(63.7% 0.237 25.331);
 }
-
-/*
-:root {
-  --base-color: oklch(61.506% 0.12214 111.188);
-  --base-hover: oklch(68.435% 0.13617 111.465);
-  --background: oklch(79.12% 0.00409 106.834);
-  --background-400: oklch(87.188% 0.00534 106.799);
-  --background-bar: oklch(87.302% 0.0001 271.152);
-  --text-base: oklch(30% 0 none);
-  --base-highlight: oklch(77.394% 0.17053 112.053);
-  --outline: oklch(65.055% 0.14231 112.128);
-  --color-h1: oklch(65.055% 0.14231 112.128);
-  --input-outline: oklch(34.458% 0.00004 271.152);
-  --bar-outline: oklch(34.458% 0.00004 271.152);
-  --error-color: oklch(53.445% 0.21114 27.13);
-}
-.dark {
-  --base-color: oklch(53.873% 0.1146 111.542);
-  --base-hover: oklch(57.731% 0.12519 111.957);
-  --background: oklch(15.434% 0.00002 271.152);
-  --background-400: oklch(23.545% 0.04388 111.321);
-  --background-bar: oklch(23.545% 0.04388 111.321);
-  --text-base: oklch(83.28% 0.00009 271.152);
-  --base-highlight: oklch(59.041% 0.1276 111.895);
-  --outline: oklch(59.367% 0.12834 111.881);
-  --color-h1: oklch(85.071% 0.0033 15.608);
-  --input-outline: oklch(75.565% 0.00226 15.113);
-  --bar-outline: oklch(34.458% 0.00004 271.152);
-  --error-color: oklch(63.7% 0.237 25.331);
-}
-*/
 
 @theme{
   --text-h1: 3em;
@@ -83,6 +54,7 @@
   --color-background-bar: var(--background-bar);
   --color-bar-outline: var(--bar-outline);
   --color-error-color: var(--error-color);
+  --color-background-logo: var(--background-logo);
 }
 
 /* General Reset */

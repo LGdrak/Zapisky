@@ -71,7 +71,7 @@ pip install sqlalchemy
 
 winget install OpenJS.NodeJS.LTS
 
-set PATH=%PATH%;C:\Program Files\nodejs\
+set "PATH=%PATH%;C:\Program Files\nodejs\ "
 
 setx PATH "%PATH%;C:\Program Files\nodejs\ "
 

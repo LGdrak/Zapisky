@@ -3,10 +3,12 @@ import { useState, useEffect,  type RefObject, use } from "react";
 import { reroute } from '../reroute';
 import { useNavigate } from "react-router-dom";
 import useOutsideClick from "../HandleOutsideClick";
-import Logo from "../../components/icons/ZapiskyLogo";
+import Logo from "../../components/icons/ZapiskyLogo.tsx";
 import Button from "../button";
 
 const NavBar = () => {
+  const navigate = useNavigate();
+
     return(
         <div className="fixed z-30 top-0 left-0 w-screen h-18 bg-background-bar text-text-base ring-2 ring-bar-outline p-2
         flex justify-between
@@ -14,8 +16,8 @@ const NavBar = () => {
 
             <SearchBar />
 
-            <div className="bg-blue-950 rounded-full h-14 w-14 ring-2 ring-black flex justify-center items-center">
-              <Logo className="text-base text-l mt-1.5 ml-0.5"/>
+            <div onClick={() => {reroute("/", navigate)}}   className="relative -top-0.5 hover:cursor-pointer bg-background-logo rounded-full h-15 w-15 ring-2 ring-black flex justify-center items-center">
+              <Logo className="text-base text-l -mt-1 ml-1" />
             </div>
 
             <div className="flex justify-end mr-4">
