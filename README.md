@@ -130,12 +130,11 @@ brew install node
 
 Pokud nemáte ještě databázi MySQL nainstalované, následujte tento postup:
 
-Stáhněte si MySQL Community Server na Váš operační systém zde: [dev.mysql.com/downloads/mysql/8.0.html](https://dev.mysql.com/downloads/mysql/8.0.html)
+Stáhněte si nejnovější verzi MySQL Community Server na Váš operační systém zde: [dev.mysql.com/downloads/mysql/8.0.html](https://dev.mysql.com/downloads/mysql/8.0.html)
 
 Poznámka: Při instalaci budete mít různé možnosti. Vyberte následovně:
 
 Vyberte Typ Nastavení (Choose Setup Type): **Complete**
-
 
 
 Dále budete přesměrování do MySQL konfigurátoru (MySQL Configurator):
@@ -145,8 +144,7 @@ Při vybírání hesla si heslo zapište. Bude to potřeba později.
 (Můžete rovněž následovat tento video návod: [www.youtube.com/watch?v=gZ4eccByFJk](https://www.youtube.com/watch?v=gZ4eccByFJk))
 
 
-
-Pokračujte stáhnutím MySQL Workbench zde: [dev.mysql.com/downloads/workbench](https://dev.mysql.com/downloads/workbench/)
+Pokračujte stáhnutím nejnovější verze MySQL Workbench zde: [dev.mysql.com/downloads/workbench](https://dev.mysql.com/downloads/workbench/)
 
 Po otevření aplikace a kliknutí tlačítka + v pravé horní části obrazovky by se mělo objevit toto okno.
 
@@ -162,9 +160,37 @@ CREATE DATABASE Zapisky;
 
 ![1797276328421](image/README/1797276328421.png)
 
-Vpravo se po obnovení nabídky schémat objeví Zapisky. Tímto je instalace dokončena.
+Vpravo nahoře klikněte na tlačítko Run.
+
+Vlevo se po obnovení nabídky schémat (Schemas) objeví Zapisky. Tímto je instalace dokončena.
 
 ## Časté problémy
+
+### Windows
+
+Při zadání příkazu:
+
+```Shell
+sudo git clone -b main --single-branch --depth 1 https://github.com/LGdrak/Zapisky.git
+```
+
+se může objevit chybová hláška o tom, že sudo není povolené. Zajděte do nastavení a povolte sudo akce.
+
+Další problémem může být, že se server spustí, ale v prohlížeči pod zadanou IP adresou se nic nenačte.
+
+Místo adresy:
+
+```
+http://0.0.0.0:8000
+```
+
+přejděte na adresu:
+
+```
+http://localhost:8000
+```
+
+### Obecně
 
 V případě, že při tvorbě databáze se objevuje chybová hláška:
 
@@ -186,7 +212,7 @@ nebo
 Access Denied for User 'root'@'localhost' (using password: YES/NO)
 ```
 
-V tomto případě je třeba si nastavit nové heslo pro databázi. Toho lze dosáhnout následovně:
+V tomto případě je třeba si nastavit nové heslo pro databázi. Toho lze dosáhnout následovně (příkaz zatím jen pro Linux):
 
 ```Shell
 sudo systemctl set-environment MYSQLD_OPTS="--skip-grant-tables --skip-networking"
@@ -201,7 +227,7 @@ sudo systemctl unset-environment MYSQLD_OPTS
 systemctl start mysqld
 ```
 
-Heslo si pozaznamejte a dobře pamatujte, bude to Váším klíčem k databázi.
+Heslo si pozaznamejte a dobře pamatujte, bude to Vaším klíčem k databázi.
 
 Toto heslo je potřeba změnit i v config souboru, který se dá nalézt na místě:
 
@@ -209,7 +235,23 @@ Toto heslo je potřeba změnit i v config souboru, který se dá nalézt na mís
 Zapisky/backend/app/config.ini
 ```
 
-Heslo tam zadejte bez uvozovek a config.ini nezapomeňte následně uložit.
+Heslo tam zadejte bez uvozovek.
+
+Musíte i následně přepsat následující konfiguraci:
+
+```
+DATABASE_URL = <NĚJAKÁ URL ADRESA DATABÁZE>
+```
+
+na:
+
+```
+DATABASE_URL =
+```
+
+aby systém správně detekoval změnu URL adresy a aby se nová URL adresa mohla správně vygenerovat.
+
+Následně config.ini nezapomeňte uložit.
 
 ## Spuštění
 
