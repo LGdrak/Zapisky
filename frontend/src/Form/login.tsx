@@ -7,6 +7,7 @@ import './form.css'
 import { BASE_URL } from "../Utils/Connection/axios_instance.tsx";
 import { EmailField, PasswordField, useInputsHooks } from '../Utils/UsernameInputs.tsx';
 import NavBar from '../Utils/navigationBar/navBar.tsx';
+import Button from "../Utils/button.tsx";
 
 const Login: React.FC = () => {
   const form = useInputsHooks();
@@ -125,10 +126,9 @@ const Login: React.FC = () => {
   
   return (
     <div className="absolute top-0 left-0 bg-linear-to-br from-gradient-blue via-background via-40% to-background w-screen min-h-screen">
-      <div className="mt-[10vh] mx-auto container bg-background-400 text-text-base">
-        <h1 className="text-h1 font-extrabold text-center mb-5 text-color-h1">Přihlas se do Zápisků!</h1>
-        <p className="my-4">Use default user for development: <span className="font-bold">admin</span> and password: <span className="font-bold">password</span></p>
-        <form onSubmit={(e) => {handleSubmit(e)}} autoComplete="on">
+      <div className="mt-[10vh] max-sm:mt-[20vh] mx-auto container bg-background-400 text-text-base">
+        <h1 className="text-h1 max-sm:text-4xl font-extrabold text-center mb-5 text-color-h1">Přihlas se do Zápisků!</h1>
+        <form onSubmit={(e) => {handleSubmit(e)}} autoComplete="on" className="mt-10">
           
           <EmailField form={form} />
 
@@ -138,19 +138,16 @@ const Login: React.FC = () => {
           {loading && <span className="text-green-600 italic pt-2">loading</span>}
           {error && <p className="error pt-4">{error}</p>}
           
-          <button className="bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded w-full" type="submit">
-            Přihlásit se
-          </button>
+          <Button text="Přihlásit se" type="submit" styles="w-full" />
         </form>
 
         <form onSubmit={filterEmail} autoComplete="on">
           <div id="button-container">
-            <button onClick={() => {reroute('/login/create_account', navigate)}} className="bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded w-1/2" type="button">
-              Vytvořit nový účet
-            </button>
-            <button className="bg-base hover:bg-base-hover text-white font-bold py-2 px-4 rounded w-1/2" type="submit">
-              Obnovit heslo
-            </button>
+
+            <Button text="Vytvořit nový účet" on_click={() => {reroute('/login/create_account', navigate)}} styles="w-1/2" />
+
+            <Button text="Obnovit heslo" type="submit" styles="w-1/2" />
+              
           </div>
           {(emailResetPassword || emailResetPassword === "") && 
           <div>
@@ -159,7 +156,7 @@ const Login: React.FC = () => {
             <input
               id="email"
               maxLength={20}
-              className="m-2 ring-2 focus:ring-base-h ring-input-outline my-4"
+              className="m-2 ring-2 focus:ring-base-h ring-input-outline my-4 max-sm:w-3/4"
               type="email"
               value={emailResetPassword}
               onChange={(e) => setEmailResetPassword(e.target.value)}

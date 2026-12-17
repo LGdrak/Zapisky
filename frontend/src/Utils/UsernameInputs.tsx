@@ -54,14 +54,14 @@ export const UsernameField = ({ form }: { form: InputFormState }) => {
     }
 
     return (
-        <div className="ring-2 ring-outline w-11/12">
+        <div className="ring-2 ring-outline w-11/12 max-sm:w-full">
             <p className="form-cell-text my-1 w-40" id="usernameDescription">Email na stránce</p>
             <div className="input-flex">
-              <label className="w-40" htmlFor="username">Jméno:</label>
+              <label className="w-40 mt-2 max-sm:w-20 max-sm:ml-4" htmlFor="username">Jméno:</label>
               <input
                 id="username"
                 maxLength={40}
-                className="m-2 w-4/5 mb-4 mr-4 ring-2 focus:ring-base-h ring-input-outline"
+                className="m-2 w-4/5 max-sm:w-full max-sm:m-4 mb-4 mr-4 ring-2 focus:ring-base-h ring-input-outline"
                 type="text"
                 value={username}
                 onChange={(e) => filterUsername(e)}
@@ -171,21 +171,21 @@ export const PasswordField = ({ form, hideInstructions = false , passwordAgainCo
 
     if (passwordAgainColumn === true){
         return(
-            <div className="ring-2 ring-outline w-11/12">
-                <p className="form-cell-text my-1 w-65">Pro ověření uveďte heslo znovu</p>
+            <div className="ring-2 ring-outline w-11/12 max-sm:w-full">
+                <p className="form-cell-text my-1 w-65 max-sm:w-57">Pro ověření uveďte heslo znovu</p>
                 <div className="input-flex relative">
-                    <label className="w-40" htmlFor="passwordAgain">Heslo znovu:</label>
+                    <label className="w-40 mt-2 max-sm:w-20 max-sm:ml-4" htmlFor="passwordAgain">Heslo znovu:</label>
                     <input
                         id="passwordAgain"
                         maxLength={30}
-                        className="m-2 mb-4 w-4/5 mr-4 ring-2 focus:ring-base-h ring-input-outline"
+                        className="m-2 mb-4 w-4/5 max-sm:w-full max-sm:m-4 mr-4 ring-2 focus:ring-base-h ring-input-outline"
                         type={passwordTypeAgain}
                         value={passwordAgain}
                         onChange={(e) => filterPasswordAgain(e)}
                         autoComplete="new-password"
                         required
                     />
-                    <button className="absolute top-5 right-[7%] no_margin" onClick={togglePasswordAgainVisibility} type="button">{showPasswordAgain && <ShowPassword /> || <HidePassword />}</button>
+                    <button className="absolute top-5 max-sm:top-7 right-[7%] no_margin" onClick={togglePasswordAgainVisibility} type="button">{showPasswordAgain && <ShowPassword /> || <HidePassword />}</button>
                 </div>
                 {passwordAgainError && <p className="error ml-18 my-2">{passwordAgainError}</p>}
             </div>
@@ -194,7 +194,7 @@ export const PasswordField = ({ form, hideInstructions = false , passwordAgainCo
     else{
 
         return(
-        <div className="ring-2 ring-outline w-11/12">
+        <div className="ring-2 ring-outline w-11/12 max-sm:w-full">
             {
                 !hideInstructions  && 
                 <div>
@@ -208,11 +208,11 @@ export const PasswordField = ({ form, hideInstructions = false , passwordAgainCo
             }
 
             <div className="input-flex relative">
-              <label className="w-40 mt-2" htmlFor="password">Heslo:</label>
+              <label className="w-40 mt-2 max-sm:w-20 max-sm:ml-4" htmlFor="password">Heslo:</label>
               <input
                 id="password"
                 maxLength={30}
-                className="m-2 mt-4 mb-4 w-4/5 mr-4 ring-2 focus:ring-base-h ring-input-outline"
+                className="m-2 mt-4 mb-4 w-4/5 max-sm:w-full max-sm:m-4 mr-4 ring-2 focus:ring-base-h ring-input-outline"
                 type={passwordType}
                 value={password}
                 onChange={(e) => filterPassword(e)}
@@ -264,22 +264,22 @@ export const EmailField = ({ form }: { form: InputFormState }) => {
     }
 
     return(
-        <div className="ring-2 ring-outline w-11/12">
-        <p className="form-cell-text my-1 w-28">Platný email</p>
-        <div className="input-flex">
-            <label className="w-40" htmlFor="email">Email:</label>
-            <input
-            id="email"
-            maxLength={40}
-            className="m-2 mb-4 w-4/5 mr-4 ring-2 focus:ring-base-h ring-input-outline"
-            type="text"
-            value={email}
-            onChange={(e) => filterEmail(e)}
-            autoComplete="email"
-            required
-            />
-        </div>
-        {emailError && <p className="error ml-18 my-2">{emailError}</p>}
+        <div className="ring-2 ring-outline w-11/12 max-sm:w-full">
+            <p className="form-cell-text my-1 w-28">Platný email</p>
+            <div className="input-flex max-sm:-mt-4 max-sm:">
+                <label className="w-40 mt-2 max-sm:w-20 max-sm:ml-4" htmlFor="email">Email:</label>
+                <input
+                id="email"
+                maxLength={40}
+                className="m-2 mb-4 w-4/5 mr-4 max-sm:w-full max-sm:m-4 ring-2 focus:ring-base-h ring-input-outline"
+                type="text"
+                value={email}
+                onChange={(e) => filterEmail(e)}
+                autoComplete="email"
+                required
+                />
+            </div>
+            {emailError && <p className="error ml-18 my-2">{emailError}</p>}
         </div>
     )
 }
