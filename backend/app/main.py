@@ -83,6 +83,3 @@ def login(auth: payload_validation.InputLoginUser):
     if db.query(User).filter_by(id=auth.auth["email"], password=auth.auth["password"]).first() is None:
         raise HTTPException(status_code=409, detail="Incorrect email or password.")
 
-
-#if __name__ == "__main__":
-#    run()
