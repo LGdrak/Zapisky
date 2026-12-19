@@ -36,9 +36,8 @@ const Login: React.FC = () => {
         })
         
         const data = response.data;
-        /*
-        mock data
 
+/*
        const data = {
         id: email,
         theme: "dark",
