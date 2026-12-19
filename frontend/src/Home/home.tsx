@@ -8,6 +8,8 @@ import { useEffect, useState } from 'react';
 import Button from '../Utils/button.tsx';
 import { useNavigate } from 'react-router-dom';
 import { reroute } from '../Utils/reroute.tsx';
+import axios from 'axios';
+import { BASE_URL } from '../Utils/Connection/axios_instance.tsx';
 
 const Home = () => {
     const navigate = useNavigate();
@@ -74,7 +76,7 @@ const PreviewTemplate = ({ title }: { title: string }) => {
 
     const get_materials_to_display = async (title: string): Promise<MaterialArray | undefined> => {
         try {
-            /*
+            
             const response = await axios.get<MaterialPreviewData[]>(BASE_URL + '/materialPreview/' + title, {
                 params: {
                     id: fetched_materials?.materials_array?.map((material) => material.material_link)
@@ -84,9 +86,9 @@ const PreviewTemplate = ({ title }: { title: string }) => {
 
             const data: MaterialPreviewData[] = response.data;
             
-*/
+/*
             const data = Array(9).fill({title: "Michal",
-                description: "I suck",
+                description: "I do programing for life",
                 user_id: "my@mail.67",
                 profile_picture: "https://minecraftcup.cz/wp-content/gallery/minecraftcup-2023/thumbs/thumbs_IMG_3989.jpeg",
                 user_score: "0/10",
@@ -94,7 +96,7 @@ const PreviewTemplate = ({ title }: { title: string }) => {
                 material_link: null,
                 preview_link: ""});
 
-
+*/
             const result: MaterialArray = {
                 error: false,
                 materials_array: data
@@ -132,7 +134,7 @@ const PreviewTemplate = ({ title }: { title: string }) => {
                 {title === null ? (
                     <p>title wasn't given</p>
                 ) : (
-                    fetched_materials?.error === true ? <p className='error'>fetched_materials?.error_message</p> : 
+                    fetched_materials?.error === true ? <p className='error'>{fetched_materials?.error_message}</p> : 
                     fetched_materials?.materials_array?.map((material, index) => (
                         <MaterialPreview key={title + index}
                         title={material?.title}
