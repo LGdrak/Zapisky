@@ -253,6 +253,15 @@ aby systém správně detekoval změnu URL adresy a aby se nová URL adresa mohl
 
 Následně config.ini nezapomeňte uložit.
 
+## Oprava práv ve frontendu
+
+Pokud vám nejde spustit frontend a příkaz npm install bylo potřeba spustit se sudo.
+Použijte tento příkaz s cestou do frontend directory:
+```
+sudo chown -R $USER:$USER /path_to_Zapisky_directory/Zapisky/frontend/
+```
+Niní by npm run dev měl fungovat.
+
 ## Spuštění
 
 Po dokončení instalace lze backend Zapisků spustit z cesty Zapisky/backend/app příkazem:
