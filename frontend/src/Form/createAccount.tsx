@@ -1,0 +1,90 @@
+import React, { useState } from "react";
+import axios from "axios";
+import { reroute } from "../Utils/reroute.tsx";
+import { useNavigate } from 'react-router-dom';
+import './form.css'
+import { composeError } from '../Utils/Connection/handleError.tsx';
+import { BASE_URL } from "../Utils/Connection/axios_instance.tsx";
+import { EmailField, PasswordField, UsernameField, useInputsHooks } from '../Utils/UsernameInputs.tsx';
+import NavBar from '../Utils/navigationBar/navBar.tsx';
+import Button from "../Utils/button.tsx";
+
+const CreateAccount: React.FC = () => {
+  const form = useInputsHooks();
+  const { username, usernameError, emailError, passwordAgainError, passwordError, email, password } = form;
+  const [error, setError] = useState<null | string>(null);
+  const [loading, setLoading] = useState<true | false>(false)
+  const navigate = useNavigate();
+  
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    if(usernameError === null && emailError === null && passwordError === null && passwordAgainError === null){
+      setLoading(true);
+      try {
+        await axios.put(BASE_URL + '/create_account', {
+        params: {
+          username: `${username}`,
+          email: `${email}`,
+          password: `${password}`
+        }
+        })
+        
+          setLoading(false);
+          /*if server doesn't throw an error, reroute to login*/
+          reroute("/login", navigate);
+        } 
+      catch (error) {
+        if (error instanceof Error){
+          const err = composeError(error)
+          if (err instanceof Error){
+            setError(err.message);
+          }
+        }
+  
+        setLoading(false);
+      }
+    }
+    else{
+      setError("Formulář není vyplněn správně")
+    }
+  };
+
+  
+  return (
+    <div className="absolute top-0 left-0 bg-linear-to-br from-gradient-blue via-background via-40% to-background w-screen min-h-screen">
+
+      <div className="mt-[10vh] max-sm:mt-[20vh] mx-auto container bg-background-400 text-text-base">
+
+        <h1 className="text-h1 max-sm:text-4xl font-extrabold text-center mb-5 max-sm:mb-10 text-color-h1">Vytvoř si nový účet</h1>
+
+        <form onSubmit={handleSubmit} autoComplete="on ">
+
+          <UsernameField form={form} />
+
+          <EmailField form={form} />
+
+          <PasswordField form={form} />
+
+          <PasswordField form={form} passwordAgainColumn={true} />
+
+          {/*handling request status and response */}
+          {loading && <span className="text-green-600 italic pt-2">loading</span>}
+          {error && <p className="error pt-4">{error}</p>}
+          
+          <div>
+            <Button text="Vytvořit účet" type="submit" styles="w-full" />
+
+            <Button text="Už mám účet a chci se přihlásit" on_click={() => {reroute("/login", navigate)}} styles="w-full" />
+          </div>
+        </form>
+
+      </div>
+      
+      <NavBar />
+
+    </div>
+  );
+};
+
+export default CreateAccount;
