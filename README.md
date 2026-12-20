@@ -10,15 +10,9 @@ Tento projekt míří ke zlepšení vzdělaní a lepšího chápání učiva pro
 
 Projekt je určený pro učitele a studenty Gymnázia Lanškroun a jakékoliv nadšence vzdělávání všeho druhu.
 
-<<<<<<< HEAD
-### Instalace
-
-Před instalací zkontrolujte, zda-li je Python na vašem zařízení nainstalovaný. Dá se to zjistit otevřením příkazového řádku (pokud máte Windows) nebo terminálu (pokud máte MacOS nebo Linux) a napsaním následujícího příkazu:
-=======
 ### Instalace backendu a frontendu
 
 Před instalací zkontrolujte, zda-li je Python na Vašem zařízení nainstalovaný. Dá se to zjistit otevřením příkazového řádku (pokud máte Windows) nebo terminálu (pokud máte MacOS nebo Linux) a napsaním následujícího příkazu:
->>>>>>> devel
 
 ```Shell
 python --version
@@ -53,11 +47,7 @@ cd <UMÍSTĚNÍ LOKACE>
 Pokračujte naklonovaním našeho Git repozitáře zadáním příkazu:
 
 ```Shell
-<<<<<<< HEAD
-git clone -b main --single-branch --depth 1 https://github.com/LGdrak/Zapisky.git
-=======
 sudo git clone -b main --single-branch --depth 1 https://github.com/LGdrak/Zapisky.git
->>>>>>> devel
 ```
 
 #### Pro Windows
@@ -65,15 +55,9 @@ sudo git clone -b main --single-branch --depth 1 https://github.com/LGdrak/Zapis
 ```Shell
 cd Zapisky\backend
 
-<<<<<<< HEAD
-python -m venv env
-
-env\Scripts\activate
-=======
 python -m venv venv
 
 venv\Scripts\activate
->>>>>>> devel
 
 pip install fastapi "uvicorn[standard]"
 
@@ -85,13 +69,6 @@ pip install sqlalchemy
 
 winget install OpenJS.NodeJS.LTS
 
-<<<<<<< HEAD
-cd ..\frontend
-
-npm install
-
-cd ..\backend\app
-=======
 set "PATH=%PATH%;C:\Program Files\nodejs\ "
 
 setx PATH "%PATH%;C:\Program Files\nodejs\ "
@@ -99,7 +76,6 @@ setx PATH "%PATH%;C:\Program Files\nodejs\ "
 cd ..\frontend
 
 npm install
->>>>>>> devel
 ```
 
 #### Pro Linux (Red-based distra)
@@ -107,15 +83,9 @@ npm install
 ```Shell
 cd Zapisky/backend
 
-<<<<<<< HEAD
-python -m venv env
-
-source env/bin/activate
-=======
 python -m venv venv
 
 source venv/bin/activate
->>>>>>> devel
 
 pip install fastapi "uvicorn[standard]"
 
@@ -130,13 +100,6 @@ sudo dnf install nodejs
 cd ../frontend
 
 npm install
-<<<<<<< HEAD
-
-cd ../backend/app
-```
-
-#### Pro macOS
-=======
 ```
 
 #### Pro macOS
@@ -172,34 +135,8 @@ Stáhněte si nejnovější verzi MySQL Community Server na Váš operační sys
 Poznámka: Při instalaci budete mít různé možnosti. Vyberte následovně:
 
 Vyberte Typ Nastavení (Choose Setup Type): **Complete**
->>>>>>> devel
 
-```Shell
-cd Zapisky\backend
 
-<<<<<<< HEAD
-python -m venv env
-
-env\Scripts\activate
-
-pip install fastapi "uvicorn[standard]"
-
-pip install "fastapi[standard]"
-
-pip install pymysql
-
-pip install sqlalchemy
-
-winget install OpenJS.NodeJS.LTS
-
-cd ../frontend
-
-brew install node
-
-cd ../backend/app
-```
-
-=======
 Dále budete přesměrování do MySQL konfigurátoru (MySQL Configurator):
 
 Při vybírání hesla si heslo zapište. Bude to potřeba později.
@@ -327,7 +264,6 @@ Niní by npm run dev měl fungovat.
 
 ## Spuštění
 
->>>>>>> devel
 Po dokončení instalace lze backend Zapisků spustit z cesty Zapisky/backend/app příkazem:
 
 ```Shell
