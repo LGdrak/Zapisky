@@ -133,7 +133,7 @@ export const LogOutBtn = () => {
 
   if (localStorage.getItem("is_logged_in") === "true"){
     return(
-      <Button text="Odhlásit se" on_click={log_out} />
+      <Button text="Odhlásit se" on_click={log_out} styles="w-32 h-12 hover:bg-error-color" />
     )
   }
   else{
